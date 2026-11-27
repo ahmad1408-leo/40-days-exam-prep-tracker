@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BISE Lahore 40-Day Study Tracker (Smart Syllabus 2026–2027)</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #94a3b8;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #ef4444;
+      --rose-soft: rgba(239, 68, 68, 0.12);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 35px rgba(2, 6, 23, 0.25);
+    }
+
+    html.dark {
+      --bg-page: #070b14;
+      --bg-card: #0f172a;
+      --bg-subtle: #0b1120;
+      --bg-header: rgba(7, 11, 20, 0.92);
+      --border-color: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0;
+    }
+
+    .header-inner { display: flex; flex-direction: column; gap: 10px; }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+
+    .pill-badge {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16, 185, 129, 0.28); }
+    .pill-neutral { background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border-color); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .pill-indigo { background: var(--accent-soft); color: var(--accent); }
+
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #6366f1, #d946ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .switchers-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      gap: 2px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .segmented-year {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .seg-btn:hover { color: var(--text-main); }
+    .seg-btn.active-year { background: #f59e0b; color: #090d16; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35); }
+    .seg-btn.active-stream { background: var(--accent); color: #ffffff; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35); }
+
+    .actions-group { display: flex; align-items: center; gap: 8px; }
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, #059669, #0d9488);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-share:hover { opacity: 0.94; }
+    .btn-share:active { transform: scale(0.97); }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+    }
+    .btn-theme {
+      padding: 8px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-theme:hover { color: var(--text-main); }
+
+    /* Shared Banner */
+    .shared-banner {
+      background: var(--accent-soft);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 8px 0;
+      font-size: 12px;
+    }
+    .shared-banner.hidden { display: none; }
+    .shared-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    /* Main Layout */
+    main { flex: 1; padding: 20px 0; display: flex; flex-direction: column; gap: 20px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card { padding: 16px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-icon-box { padding: 6px; border-radius: 10px; display: inline-flex; }
+    .kpi-val-row { margin-top: 8px; display: flex; align-items: baseline; gap: 6px; }
+    .kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-unit { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    /* Checklist Section */
+    .checklist-card { overflow: hidden; }
+    .toolbar-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 1024px) {
+      .toolbar-header { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    .section-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .section-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .nav-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-pill-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-pill-btn:hover { background: var(--bg-card); color: var(--text-main); }
+    .nav-pill-btn.active { background: var(--bg-card); color: var(--accent); box-shadow: var(--shadow-sm); }
+    .nav-pill-btn.jump { background: var(--accent-soft); color: var(--accent); }
+
+    /* Day Strip */
+    .day-strip-wrap {
+      padding: 12px 20px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .day-strip-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .legend-dots { display: flex; align-items: center; gap: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+
+    .day-pills-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .day-pill {
+      flex-shrink: 0;
+      width: 44px;
+      padding: 6px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .day-pill:hover { border-color: var(--accent); }
+    .day-pill.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Subject Filter Bar */
+    .subj-bar {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .subj-pills { display: flex; align-items: center; gap: 6px; }
+    .subj-pill {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subj-pill:hover { border-color: var(--accent); color: var(--text-main); }
+    .subj-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* Tasks Area */
+    .tasks-area {
+      padding: 18px 20px;
+      max-height: 580px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .day-box {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .day-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .day-box-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .day-tag { background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 10px; }
+    .btn-add-dose {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dose-list { display: flex; flex-direction: column; gap: 8px; }
+    .dose-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: border-color 0.15s ease;
+    }
+    .dose-item:hover { border-color: var(--accent); }
+    .dose-item.done { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.04); }
+
+    .dose-label { display: flex; align-items: flex-start; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
+    .dose-check { width: 17px; height: 17px; margin-top: 3px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+    .dose-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .subj-tag {
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .slot-tag { font-size: 11px; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+    .dose-text { font-size: 13.5px; font-weight: 500; word-break: break-word; }
+    .dose-item.done .dose-text { text-decoration: line-through; opacity: 0.6; }
+
+    .dose-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      padding: 6px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .icon-btn.del:hover { background: var(--rose-soft); color: var(--rose); }
+
+    /* Analytics Section: Side-by-side Top Row (4 cols left / 8 cols right) + Full Width Bottom Row */
+    .analytics-wrap { display: flex; flex-direction: column; gap: 14px; }
+    .analytics-top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .analytics-top-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .analytics-left { grid-column: span 4 / span 4; }
+      .analytics-right { grid-column: span 8 / span 8; }
+    }
+
+    .chart-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .chart-title { font-size: 14px; font-weight: 800; }
+    .chart-sub { font-size: 11px; color: var(--text-muted); }
+    .chart-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .pie-box {
+      position: relative;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pie-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .pie-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+    .pie-stat-pill {
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .svg-chart-wrap { width: 100%; height: 175px; position: relative; }
+    .svg-bar-wrap { width: 100%; height: 185px; position: relative; }
+
+    .subj-badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-muted); }
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+    .form-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .btn-primary {
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .btn-danger {
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e11d48;
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Tooltip for SVG Charts */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 70;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Tooltip & Toast -->
+  <div id="chart-tooltip" class="chart-tooltip"></div>
+
+  <div id="toast" class="toast">
+    <span class="dot" style="background:#10b981;width:10px;height:10px;"></span>
+    <div>
+      <div id="toast-title" style="font-size:12px;font-weight:800;">Saved!</div>
+      <div id="toast-msg" style="font-size:11px;color:#cbd5e1;">Progress stored locally.</div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div>
+          <div class="badges-row">
+            <span class="pill-badge pill-emerald">PCTB / PECTAA Smart Syllabus (2026–2027)</span>
+            <span class="pill-badge pill-neutral">ALP Filtered • SLO &amp; Mock Ready</span>
+          </div>
+          <div class="title-row">
+            <h1>BISE Lahore 40-Day Board Study Tracker (2026–2027)</h1>
+            <span class="pill-badge pill-amber">PECTAA 2026–27 ALP</span>
+          </div>
+          <p class="subtitle">1st Year (Islamiyat + T.Q.) &amp; 2nd Year (Pak Studies + T.Q.) • Offline-Safe Local Browser Sync</p>
+        </div>
+
+        <button onclick="toggleTheme()" class="btn-theme" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="switchers-group">
+          <!-- Year Switcher -->
+          <div class="segmented segmented-year">
+            <button id="btn-year-11" onclick="switchYear('11')" class="seg-btn">1st Year (Class 11)</button>
+            <button id="btn-year-12" onclick="switchYear('12')" class="seg-btn">2nd Year (Class 12)</button>
+          </div>
+
+          <!-- Stream Switcher -->
+          <div class="segmented">
+            <button id="btn-stream-ics" onclick="switchStream('ics')" class="seg-btn">ICS (Statistics)</button>
+            <button id="btn-stream-icsp" onclick="switchStream('icsp')" class="seg-btn">ICS (Physics)</button>
+            <button id="btn-stream-med" onclick="switchStream('med')" class="seg-btn">FSc Pre-Medical</button>
+            <button id="btn-stream-eng" onclick="switchStream('eng')" class="seg-btn">FSc Pre-Engineering</button>
+          </div>
+        </div>
+
+        <div class="actions-group">
+          <button onclick="openShareModal()" class="btn-share">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Share / Export</span>
+          </button>
+
+          <button onclick="openResetModal()" class="btn-reset" title="Reset Active Track">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path>
+            </svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shared Snapshot Banner -->
+  <div id="shared-banner" class="shared-banner hidden">
+    <div class="container shared-banner-inner">
+      <div><strong>Shared Study Plan Loaded!</strong> Viewing a shared snapshot. Any changes you make save privately to your own browser.</div>
+      <button onclick="dismissSharedBanner()" class="btn-primary" style="padding:4px 10px;">Got it</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Top 4 KPI Summary Cards -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Overall Completion</span>
+          <span id="kpi-track-label" class="pill-badge pill-indigo" style="font-size:10px;">12th ICS</span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-percent" class="kpi-val">0%</span>
+          <span class="kpi-unit">Covered</span>
+        </div>
+        <div class="progress-track">
+          <div id="kpi-progress-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Tasks Completed</span>
+          <span class="kpi-icon-box" style="background:var(--emerald-soft);color:var(--emerald);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-completed" class="kpi-val">0</span>
+          <span id="kpi-total" class="kpi-unit">/ 175</span>
+        </div>
+        <div id="kpi-remaining-text" class="kpi-sub">175 tasks remaining</div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Current Study Pace</span>
+          <span class="kpi-icon-box" style="background:var(--amber-soft);color:var(--amber);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-speed" class="kpi-val">0.0</span>
+          <span class="kpi-unit">tasks/day</span>
+        </div>
+        <div class="kpi-sub">
+          <span id="kpi-target-speed">Target: 4.4/day</span>
+          <span id="kpi-pace-badge" class="pill-badge pill-neutral" style="font-size:10px;">Ready</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Days Cleared</span>
+          <span class="kpi-icon-box" style="background:var(--accent-soft);color:var(--accent);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-days-cleared" class="kpi-val">0</span>
+          <span class="kpi-unit">/ 40 Days</span>
+        </div>
+        <div class="kpi-sub">100% completed days</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Daily Syllabus & Dose Checklist -->
+    <section class="card checklist-card">
+      <div class="toolbar-header">
+        <div>
+          <div class="section-title">
+            <span>Daily Syllabus &amp; Dose Checklist</span>
+            <span id="active-track-pill" class="pill-badge pill-indigo">2nd Year — ICS (Statistics)</span>
+          </div>
+          <p class="section-desc">Tick off completed doses, edit any subject/time slot/topic inline, or add custom study doses.</p>
+        </div>
+
+        <div class="nav-controls">
+          <div class="segmented">
+            <button onclick="navigateDay(-1)" class="nav-pill-btn" title="Previous Day">&larr; Prev</button>
+            <button onclick="jumpToCurrentDay()" class="nav-pill-btn jump">Jump to Current Day</button>
+            <button onclick="navigateDay(1)" class="nav-pill-btn" title="Next Day">Next &rarr;</button>
+          </div>
+
+          <div class="segmented">
+            <button onclick="setViewFilter('single')" id="filter-single" class="nav-pill-btn">Selected Day</button>
+            <button onclick="setViewFilter('all')" id="filter-all" class="nav-pill-btn">All 40 Days</button>
+            <button onclick="setViewFilter('pending')" id="filter-pending" class="nav-pill-btn">Pending</button>
+            <button onclick="setViewFilter('completed')" id="filter-completed" class="nav-pill-btn">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 40-Day Selector Strip -->
+      <div class="day-strip-wrap">
+        <div class="day-strip-meta">
+          <strong style="text-transform:uppercase;letter-spacing:0.05em;">Select Day (1 – 40)</strong>
+          <div class="legend-dots">
+            <span class="legend-item"><span class="dot" style="background:#10b981;"></span> Cleared</span>
+            <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span> In Progress</span>
+            <span class="legend-item"><span class="dot" style="background:#64748b;"></span> Pending</span>
+          </div>
+        </div>
+        <div id="day-pills-container" class="day-pills-row"></div>
+      </div>
+
+      <!-- Subject Quick Filter Bar -->
+      <div class="subj-bar">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);flex-shrink:0;">Subject:</span>
+        <div id="subject-filter-pills" class="subj-pills"></div>
+      </div>
+
+      <!-- Daily Tasks List -->
+      <div id="tasks-container" class="tasks-area"></div>
+    </section>
+
+    <!-- SECTION 2: Live Syllabus Coverage & Study Speed Analytics -->
+    <section class="analytics-wrap">
+      <div>
+        <div class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Live Syllabus Coverage &amp; Study Speed Analytics</span>
+        </div>
+        <p class="section-desc">Overall Coverage &amp; 40-Day Speed Histogram side-by-side on top, with Subject-Wise Progress directly below.</p>
+      </div>
+
+      <!-- Top Analytics Row: Left (Overall Coverage) + Right (40-Day Speed Histogram) -->
+      <div class="analytics-top-grid">
+        <!-- LEFT: Overall Syllabus Covered -->
+        <div class="card chart-card analytics-left">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title">Overall Syllabus Covered</div>
+              <div class="chart-sub">Completed vs. Left</div>
+            </div>
+            <span class="pill-badge pill-indigo" style="font-size:10px;">Donut Chart</span>
+          </div>
+
+          <div class="pie-box">
+            <svg id="overallPieSvg" width="156" height="156" viewBox="0 0 156 156"></svg>
+            <div class="pie-center-text">
+              <span id="pie-center-pct" style="font-size:22px;font-weight:800;">0%</span>
+              <span style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.06em;">Covered</span>
+            </div>
+          </div>
+
+          <div id="pie-legend-summary" class="pie-legend-grid"></div>
+        </div>
+
+        <!-- RIGHT: 40-Day Study Speed Histogram & Target Pace -->
+        <div class="card chart-card analytics-right">
+          <div class="chart-head">
+            <div>
+              <div id="histogram-title" class="chart-title">40-Day Study Speed Histogram &amp; Target Pace</div>
+              <div id="histogram-subtitle" class="chart-sub">Doses completed per day (Days 1–40) vs. scheduled daily target</div>
+            </div>
+            <div class="legend-dots" style="font-size:10px;font-weight:700;">
+              <span class="legend-item"><span class="dot" style="background:#6366f1;border-radius:3px;"></span> Done</span>
+              <span class="legend-item"><span style="width:12px;border-top:2px dashed #f59e0b;display:inline-block;"></span> Target</span>
+            </div>
+          </div>
+
+          <div class="svg-chart-wrap">
+            <svg id="speedHistogramSvg" width="100%" height="100%" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="chart-foot">
+            <span id="histogram-footer-left">X-Axis: Days 1 to 40 (Hover any bar for daily breakdown)</span>
+            <span style="color:var(--emerald);font-weight:800;">Green = 100% Day Cleared</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Analytics Row: Subject-Wise Syllabus Progress (%) -->
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">Subject-Wise Syllabus Progress (%)</div>
+            <div class="chart-sub">Click any bar or subject pill to filter the daily tracker &amp; 40-day histogram</div>
+          </div>
+          <button id="clear-subj-chart-btn" onclick="setSubjectFilter('ALL')" class="btn-add-dose" style="display:none;">
+            Show All Subjects
+          </button>
+        </div>
+
+        <div class="svg-bar-wrap">
+          <svg id="subjectBarSvg" width="100%" height="100%" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div id="subject-mini-badges" class="subj-badges-wrap"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      BISE Lahore 1st Year &amp; 2nd Year Smart Syllabus (PCTB / PECTAA 2026–2027) • ICS (Statistics), ICS (Physics), FSc Pre-Medical &amp; FSc Pre-Engineering
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Add / Edit Study Dose -->
+  <div id="dose-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="dose-modal-title" style="font-size:17px;font-weight:800;">Edit Study Dose</h3>
+        <button onclick="closeModal('dose-modal')" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="dose-form" onsubmit="saveDoseForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="form-mode" value="add" />
+        <input type="hidden" id="form-orig-day" value="1" />
+        <input type="hidden" id="form-dose-id" value="" />
+
+        <div class="form-grid">
+          <div>
+            <label class="form-label">Day Number (1–40)</label>
+            <input type="number" id="form-day" min="1" max="40" required class="form-input" />
+          </div>
+          <div>
+            <label class="form-label">Time Slot / Block</label>
+            <select id="form-slot" class="form-input">
+              <option value="Morning (08:00 AM)">Morning (08:00 AM)</option>
+              <option value="Late Morning (11:30 AM)">Late Morning (11:30 AM)</option>
+              <option value="Afternoon (03:00 PM)">Afternoon (03:00 PM)</option>
+              <option value="Evening (06:30 PM)">Evening (06:30 PM)</option>
+              <option value="Night (09:30 PM)">Night (09:30 PM)</option>
+              <option value="Custom Slot">Custom Slot</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label">Subject</label>
+          <select id="form-subject" required class="form-input"></select>
+        </div>
+
+        <div>
+          <label class="form-label">Chapter / Unit &amp; Topic Details</label>
+          <textarea id="form-topic" rows="3" required placeholder="e.g., Ch 10 Normal Distribution: Exercise 10.2 Q1–Q10 + Z-Table Practice" class="form-input"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" onclick="closeModal('dose-modal')" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Dose</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Share & Backup Modal -->
+  <div id="share-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:17px;font-weight:800;">Share &amp; Export Study Progress</h3>
+        <button onclick="closeModal('share-modal')" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <p id="share-modal-desc" style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+        Active Track: <strong id="share-track-name" style="color:var(--text-main);">2nd Year ICS</strong>. Every user's progress saves privately in their own browser.
+      </p>
+
+      <div id="share-url-wrap" style="display:flex;flex-direction:column;gap:6px;">
+        <label class="form-label">Snapshot Web URL (Works when hosted online via GitHub Pages / Netlify)</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="share-url-input" readonly class="form-input" style="font-family:monospace;font-size:11px;" />
+          <button onclick="copyShareUrl()" class="btn-share" style="border-radius:12px;white-space:nowrap;">Copy URL</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button onclick="copyWhatsAppReport()" class="btn-secondary" style="text-align:center;">Copy WhatsApp Report</button>
+        <button onclick="downloadJsonBackup()" class="btn-secondary" style="text-align:center;">Download JSON Backup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Reset Confirmation -->
+  <div id="reset-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 style="font-size:17px;font-weight:800;color:var(--rose);">Reset Active Track?</h3>
+        <button onclick="closeModal('reset-modal')" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);">
+        This will restore the official 40-day PECTAA 2026–27 Smart Syllabus (ALP) timetable and clear completed checkmarks for <strong id="reset-track-label" style="color:var(--text-main);">this track</strong>.
+      </p>
+      <div class="modal-actions">
+        <button onclick="closeModal('reset-modal')" class="btn-secondary">Cancel</button>
+        <button onclick="confirmResetTrack()" class="btn-danger">Yes, Reset Track</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TRACK METADATA & SUBJECT COLOR SYSTEM (8 YEAR/STREAM COMBINATIONS)
+    // =========================================================================
+    const STORAGE_KEY = 'bise_lahore_40day_tracker_v9_offline_safe';
+    const ALL_TRACK_KEYS = ['11-ics', '11-icsp', '11-med', '11-eng', '12-ics', '12-icsp', '12-med', '12-eng'];
+
+    const TRACK_META = {
+      '11-ics': {
+        name: '1st Year — ICS (Statistics)',
+        shortName: '11th ICS (Stats)',
+        subjects: [
+          { name: 'Statistics', short: 'Stats', marks: 85, color: '#6366f1' },
+          { name: 'Mathematics', short: 'Math', marks: 100, color: '#ec4899' },
+          { name: 'Computer Science', short: 'Comp Sci', marks: 75, color: '#06b6d4' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Islamiyat', short: 'Islamiyat', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '11-icsp': {
+        name: '1st Year — ICS (Physics)',
+        shortName: '11th ICS (Phy)',
+        subjects: [
+          { name: 'Physics', short: 'Physics', marks: 85, color: '#ef4444' },
+          { name: 'Mathematics', short: 'Math', marks: 100, color: '#ec4899' },
+          { name: 'Computer Science', short: 'Comp Sci', marks: 75, color: '#06b6d4' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Islamiyat', short: 'Islamiyat', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '11-med': {
+        name: '1st Year — FSc Pre-Medical',
+        shortName: '11th Pre-Med',
+        subjects: [
+          { name: 'Biology', short: 'Bio', marks: 85, color: '#16a34a' },
+          { name: 'Chemistry', short: 'Chem', marks: 85, color: '#a855f7' },
+          { name: 'Physics', short: 'Physics', marks: 85, color: '#ef4444' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Islamiyat', short: 'Islamiyat', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '11-eng': {
+        name: '1st Year — FSc Pre-Engineering',
+        shortName: '11th Pre-Eng',
+        subjects: [
+          { name: 'Mathematics', short: 'Math', marks: 100, color: '#ec4899' },
+          { name: 'Physics', short: 'Physics', marks: 85, color: '#ef4444' },
+          { name: 'Chemistry', short: 'Chem', marks: 85, color: '#a855f7' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Islamiyat', short: 'Islamiyat', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '12-ics': {
+        name: '2nd Year — ICS (Statistics)',
+        shortName: '12th ICS (Stats)',
+        subjects: [
+          { name: 'Statistics', short: 'Stats', marks: 85, color: '#6366f1' },
+          { name: 'Mathematics', short: 'Math', marks: 100, color: '#ec4899' },
+          { name: 'Computer Science', short: 'Comp Sci', marks: 75, color: '#06b6d4' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Pak Studies', short: 'Pak Std', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '12-icsp': {
+        name: '2nd Year — ICS (Physics)',
+        shortName: '12th ICS (Phy)',
+        subjects: [
+          { name: 'Physics', short: 'Physics', marks: 85, color: '#ef4444' },
+          { name: 'Mathematics', short: 'Math', marks: 100, color: '#ec4899' },
+          { name: 'Computer Science', short: 'Comp Sci', marks: 75, color: '#06b6d4' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Pak Studies', short: 'Pak Std', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '12-med': {
+        name: '2nd Year — FSc Pre-Medical',
+        shortName: '12th Pre-Med',
+        subjects: [
+          { name: 'Biology', short: 'Bio', marks: 85, color: '#16a34a' },
+          { name: 'Chemistry', short: 'Chem', marks: 85, color: '#a855f7' },
+          { name: 'Physics', short: 'Physics', marks: 85, color: '#ef4444' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Pak Studies', short: 'Pak Std', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      },
+      '12-eng': {
+        name: '2nd Year — FSc Pre-Engineering',
+        shortName: '12th Pre-Eng',
+        subjects: [
+          { name: 'Mathematics', short: 'Math', marks: 100, color: '#ec4899' },
+          { name: 'Physics', short: 'Physics', marks: 85, color: '#ef4444' },
+          { name: 'Chemistry', short: 'Chem', marks: 85, color: '#a855f7' },
+          { name: 'English', short: 'Eng', marks: 100, color: '#10b981' },
+          { name: 'Urdu', short: 'Urdu', marks: 100, color: '#f59e0b' },
+          { name: 'Pak Studies', short: 'Pak Std', marks: 50, color: '#8b5cf6' },
+          { name: 'Tarjuma-tul-Quran', short: 'T.Q.', marks: 50, color: '#14b8a6' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 40-DAY SYLLABUS GENERATORS (PECTAA 2026–27 SMART SYLLABUS / ALP)
+    // =========================================================================
+    function generateDefaultSchedule(trackKey) {
+      const ics11Plan = [
+        [
+          ['Statistics', '[ALP] Ch 1 Introduction to Statistics: Descriptive vs Inferential, Variables, Measurement Scales & Retained Ex 1'],
+          ['Mathematics', '[ALP] Ch 1 Number Systems: Properties of Real & Complex Numbers, Polar Form, De Moivre\'s Theorem & Retained Ex 1.1–1.3'],
+          ['Computer Science', '[ALP] Ch 1 Basics of IT: Hardware/Software, Input/Output Devices, Primary/Secondary Storage & System Software'],
+          ['English', '[ALP] Book-I Lesson 1 (Button, Button): Theme, Synonyms, Comprehension & Retained Short Questions'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Baqarah (Part 1): Taaruf, Markazi Mazameen & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 2 Presentation of Data: Classification, Frequency Distribution, Cumulative & Relative Frequency'],
+          ['Mathematics', '[ALP] Ch 2 Sets, Functions & Groups: Operations on Sets, Venn Diagrams, Types of Functions & Binary Operations'],
+          ['Computer Science', '[ALP] Ch 2 Information Networks: LAN, MAN, WAN, Network Topologies (Bus, Ring, Star, Mesh, Tree) & OSI/TCP-IP Models'],
+          ['Urdu', '[ALP] Retained Sabaq 1 (Uswa-e-Hasana): Khulasa, Musannif ka Taaruf & Siyaq-o-Sabaq Tashreeh']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 2 Presentation of Data: Histogram, Frequency Polygon, Ogive & Bar/Pie Diagrams (ALP Ex 2)'],
+          ['Mathematics', '[ALP] Ch 3 Matrices & Determinants: Types of Matrices, Properties of Determinants, Adjoint, Inverse & Cramer\'s Rule'],
+          ['Computer Science', '[ALP] Ch 3 Data Communications: Signal Types (Analog/Digital), Transmission Modes, Guided/Unguided Media & Modems'],
+          ['Islamiyat', '[ALP] Bab 1 Bunyadi Aqaid: Aqida-e-Tauheed ke Taqazay aur Insani Zindagi par Asrat'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Baqarah (Part 2): Ayat-ul-Kursi, Riba Rulings & Selected Ayats Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 3 Measures of Location: Arithmetic Mean (Direct, Short-Cut, Step-Deviation) & Combined Mean'],
+          ['Mathematics', '[ALP] Ch 4 Quadratic Equations: Solution by Factorization/Formula, Nature of Roots, Cube/Fourth Roots of Unity & Symmetric Functions'],
+          ['Computer Science', '[ALP] Ch 4 Applications & Uses of Computers: Business, Banking, Education, Medical, E-Commerce & Simulations'],
+          ['English', '[ALP] Book-I Lesson 2 (Clearing in the Sky) & Lesson 3 (Dark They Were, and Golden-Eyed): Retained Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 3 Measures of Location: Median, Mode, Empirical Relation & Graphical Location'],
+          ['Mathematics', '[ALP] Ch 5 Partial Fractions: Proper/Improper Fractions, Linear, Repeated & Irreducible Quadratic Factors (ALP Ex 5.1–5.3)'],
+          ['Computer Science', '[ALP] Ch 5 Computer Architecture: CPU (ALU, CU), Registers, System Bus, Instruction Execution Cycle & I/O Ports'],
+          ['Urdu', '[ALP] Retained Sabaq 2 (Apni Madad Aap) & Sabaq 3 (Sir Syed ke Akhlaq-o-Khasail): Khulasa'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Baqarah (Part 3): Last 2 Ayats (Amanar-Rasool) & Selected Ayats Short Questions']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 3 Measures of Location: Geometric Mean, Harmonic Mean & Quantiles (Quartiles, Deciles, Percentiles)'],
+          ['Mathematics', '[ALP] Ch 6 Sequences & Series: Arithmetic Progression (AP), Arithmetic Means & Sum of n Terms (ALP Ex 6.1–6.4)'],
+          ['Computer Science', '[ALP] Ch 6 Security, Copyright & the Law: Viruses, Worms, Antivirus, Data Backup, Privacy & Copyright Act'],
+          ['Islamiyat', '[ALP] Bab 1 Bunyadi Aqaid: Aqida-e-Risalat, Khatm-e-Nabuwwat (SAW), Malaika, Kutub aur Akhirat']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 4 Measures of Dispersion: Absolute vs Relative Dispersion, Range, Quartile Deviation & Mean Deviation'],
+          ['Mathematics', '[ALP] Ch 6 Sequences & Series: Geometric Progression (GP), Infinite GP, Harmonic Progression (HP) & Sigma Series'],
+          ['Computer Science', '[ALP] Ch 7 Windows Operating System: GUI vs CLI, File Management, Control Panel, Multitasking & Disk Management'],
+          ['English', '[ALP] Book-I Lesson 4 (Thank You, M\'am) & Lesson 5 (The Piece of String): Comprehension & Retained Short Qs'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Aal-e-Imran (Part 1): Taaruf, Markazi Mazameen & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 4 Measures of Dispersion: Variance, Standard Deviation (SD), Combined Variance & Coefficient of Variation (CV)'],
+          ['Mathematics', '[ALP] Ch 7 Permutation, Combination & Probability: Fundamental Counting Principle, nPr, Circular Permutations & nCr'],
+          ['Computer Science', '[ALP] Ch 8 Word Processing: Formatting, Page Setup, Headers/Footers, Tables, Mail Merge & Spell Check'],
+          ['Urdu', '[ALP] Retained Sabaq 4 (Abu-ul-Qasim Zahrawi) & Sabaq 5 (Adeeb ki Izzat): Khulasa & Tashreeh']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 4 Measures of Dispersion: Raw/Central Moments, Skewness & Kurtosis (ALP Retained Ex 4)'],
+          ['Mathematics', '[ALP] Ch 7 Probability: Sample Space, Mutually Exclusive/Independent Events & Addition/Multiplication Laws'],
+          ['Computer Science', '[ALP] Ch 9 Spreadsheet: Workbook/Worksheet, Cell Referencing, Formulas, Functions (SUM, AVERAGE, IF) & Charts'],
+          ['Islamiyat', '[ALP] Bab 2 Arkan-e-Islam: Namaz aur Roza ki Fazeelat, Farziyat aur Muasharti Fawaid'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Aal-e-Imran (Part 2): Ghazwa-e-Uhud Lessons, Selected Ayats Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 5 Index Numbers: Simple & Composite Index Numbers, Fixed Base vs Chain Base Method'],
+          ['Mathematics', '[ALP] Ch 8 Mathematical Induction & Binomial Theorem: Induction Proofs, Binomial Expansion & General/Middle Term'],
+          ['Computer Science', '[ALP] Ch 10 Fundamentals of Internet: IP Addressing, DNS, Web Browsers, Search Engines, Email & Newsgroups'],
+          ['English', '[ALP] Book-I Lesson 6 (The Reward) & Lesson 7 (The Use of Force): Theme, Synonyms & Retained Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 5 Index Numbers: Weighted Index (Laspeyres, Paasche, Fisher\'s Ideal), Time/Factor Reversal & CPI'],
+          ['Mathematics', '[ALP] Ch 9 Fundamentals of Trigonometry: Radian/Degree Measure, Arc Length (l=rθ), Fundamental Identities & Allied Angles'],
+          ['Computer Science', '[ALP] Ch 1 & Ch 2 ALP Revision: Basics of IT, Network Topologies & OSI/TCP-IP Layers'],
+          ['Urdu', '[ALP] Retained Sabaq 6 (Overcoat) & Sabaq 7 (Sifarish): Khulasa & Siyaq-o-Sabaq Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Anfal (Part 1): Taaruf, Ghazwa-e-Badr Context & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 6 Probability: Sets, Counting Rules, Classical Probability & Addition Laws (ALP Retained Ex 6)'],
+          ['Mathematics', '[ALP] Ch 10 Trigonometric Identities: Sum/Difference Formulas, Double Angle, Half Angle & Sum-to-Product Identities'],
+          ['Computer Science', '[ALP] Ch 3 & Ch 4 ALP Revision: Data Transmission Modes, Media & Computer Applications'],
+          ['Islamiyat', '[ALP] Bab 2 Arkan-e-Islam: Zakat ka Nizam, Masarif-e-Zakat, Hajj ke Manasik aur Jihad ki Iqsam']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 6 Probability: Conditional Probability, Independent Events, Multiplication Law & Bayes\' Theorem'],
+          ['Mathematics', '[ALP] Ch 11 Trigonometric Functions & Their Graphs: Domain, Range, Period & Graphs of sin, cos, tan'],
+          ['Computer Science', '[ALP] Ch 5 & Ch 6 ALP Revision: CPU Architecture, Buses, Viruses & Copyright Security'],
+          ['English', '[ALP] Book-I Lesson 8 (The Gulistan of Sa\'di), Lesson 14 (Overcoat) & Lesson 15 (The Angel and the Author): Short Qs'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Anfal (Part 2): Unity of Ummah, Selected Ayats Ba-Muhawara Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 7 Random Variables: Discrete & Continuous Random Variables, PDF, CDF & Properties'],
+          ['Mathematics', '[ALP] Ch 12 Application of Trigonometry: Solution of Right & Oblique Triangles (Law of Sines, Cosines, Tangents)'],
+          ['Computer Science', '[ALP] Ch 7, 8 & 9 ALP Revision: Windows OS, Word Processing & Spreadsheet Functions'],
+          ['Urdu', '[ALP] Retained Sabaq 8 (Chiragh ki Lau), Sabaq 11 (Lahore ka Geographia) & Sabaq 12 (Doosri Mulaqat): Khulasa']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 7 Random Variables: Mathematical Expectation E(X), Variance Var(X) & Joint Distributions'],
+          ['Mathematics', '[ALP] Ch 12 Application of Trigonometry: Half-Angle Formulas, Area of Triangle & Inradius/Circumradius/Escribed Radii'],
+          ['Computer Science', '[ALP] Ch 10 ALP Revision: Internet Addressing, DNS, URLs, Email Protocols & Web Services'],
+          ['Islamiyat', '[ALP] Bab 3 Uswa-e-Hasana (SAW): Rahmatul-lil-Alameen, Sabr-o-Istiqlal, Afw-o-Darguzar aur Adl-o-Insaf'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah At-Tawbah (Part 1): Taaruf, Markazi Mazameen & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 8 Probability Distributions: Binomial Distribution Properties, Mean/Variance & Retained Numericals'],
+          ['Mathematics', '[ALP] Ch 13 Inverse Trigonometric Functions: Principal Domains, Ranges & Inverse Trig Identities (ALP Ex 13.1–13.2)'],
+          ['Computer Science', '[ALP] Ch 1–5 ALP Textbook Exercise MCQs & Short Questions Drill'],
+          ['English', '[ALP] Book-III Play 1 (Heat Lightning) & Play 2 (Visit to a Small Planet): Characters & Retained Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 8 Probability Distributions: Hypergeometric Distribution Formula, Mean/Variance & ALP Ex 8'],
+          ['Mathematics', '[ALP] Ch 14 Solutions of Trigonometric Equations: General Solutions of Basic & Quadratic Trig Equations (ALP Ex 14)'],
+          ['Computer Science', '[ALP] Ch 6–10 ALP Textbook Exercise MCQs & Short Questions Drill'],
+          ['Urdu', '[ALP] Retained Hisa Nazm (Hamd, Naat, Taslim-o-Raza, Maidan-e-Karbala, Mustaqbil, Hilal-e-Istiqlal): Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah At-Tawbah (Part 2): Ghazwa-e-Tabuk, Selected Ayats Tarjuma & Exercise Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 1 & Ch 2 Revision: Data Classification, Histogram, Ogive & Diagrams Board Questions'],
+          ['Mathematics', '[ALP] Ch 1, 2 & 3 Revision: Number Systems, Sets/Groups & Matrices/Determinants'],
+          ['Computer Science', '[ALP] Topologies, OSI Model, Guided Media & CPU Architecture Long Questions Practice'],
+          ['Islamiyat', '[ALP] Bab 4 Huqooq-ul-Ibad: Waldain, Aulad, Asatiza, Hamsayon aur Ghair-Muslimon ke Huqooq']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 3 Full Revision: Combined Mean, Median, Mode, GM, HM & Quantiles Numericals'],
+          ['Mathematics', '[ALP] Ch 4 & Ch 5 Revision: Quadratic Equations & Partial Fractions'],
+          ['Computer Science', '[ALP] Computer Viruses, Copyright Laws, Operating System & Internet Long Questions Outlines'],
+          ['English', '[ALP] Book-III Play 3 (The Oyster and the Pearl): Theme, Characters & Retained Board Short Questions'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Baqarah & Aal-e-Imran: Selected Ayats Ba-Muhawara Tarjuma & Tashreeh Practice']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 4 Full Revision: SD, CV, Moments, Skewness & Kurtosis Board Long Questions'],
+          ['Mathematics', '[ALP] Ch 6 & Ch 7 Revision: Sequences, Series, Permutations & Probability'],
+          ['Computer Science', '[ALP] Ch 1–5 Board Short Questions & Definitions Rapid Drill'],
+          ['Urdu', '[ALP] Retained Hisa Nazm (Khatab ba Jawanan-e-Islam, Paigham, Barsat, Aik Arzoo): Tashreeh & Markazi Khayal']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 5 Full Revision: Laspeyres, Paasche, Fisher Index & CPI Numericals Drill'],
+          ['Mathematics', '[ALP] Ch 8 & Ch 9 Revision: Mathematical Induction, Binomial Theorem & Fundamentals of Trig'],
+          ['Computer Science', '[ALP] Ch 6–10 Board Short Questions & Definitions Rapid Drill'],
+          ['Islamiyat', '[ALP] Bab 4 Muasharti Adab: Sachai, Amanat, Wada-Wafa, Kasb-e-Halal aur Ghaibat/Hasad se Bachao'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Anfal & At-Tawbah: Selected Ayats Ba-Muhawara Tarjuma & Short Qs Practice']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 6 Full Revision: Conditional Probability & Bayes\' Theorem Board Questions'],
+          ['Mathematics', '[ALP] Ch 10 & Ch 11 Revision: Trigonometric Identities & Trig Graphs'],
+          ['Computer Science', '[ALP] Spreadsheet Formulas, Word Processing & Windows OS Practical Concepts'],
+          ['English', '[ALP] Book-III Retained Poems (Part 1: The Rain, Night Mail, Loveliest of Trees, O Where Are You Going, In the Street of the Fruit Stalls)']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 7 Full Revision: Discrete/Continuous Random Variables, E(X), Var(X) & Joint PDF'],
+          ['Mathematics', '[ALP] Ch 12, 13 & 14 Revision: Solution of Triangles, Inverse Trig & Trig Equations'],
+          ['Computer Science', '[ALP] Network Devices (Hub, Switch, Router, Gateway) & Transmission Modes Comparison'],
+          ['Urdu', '[ALP] Retained Hisa Ghazal (Mir Taqi Mir, Mirza Ghalib, Khwaja Mir Dard, Momin Khan Momin): Ash\'aar Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] All 4 Surahs: Taaruf, Markazi Mazameen & Important Board Long Questions']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 8 Full Revision: Binomial & Hypergeometric Distributions Board Numericals'],
+          ['Mathematics', '[ALP] Complete ALP Formula Sheet Memorization (Ch 1 to Ch 14)'],
+          ['Computer Science', '[ALP] Full Book ALP Repeated MCQs Drill (200+ Board MCQs)'],
+          ['Islamiyat', '[ALP] Bab 5 Taaruf-e-Quran o Hadith: Huffaz-e-Quran, Jam\'a-o-Tadween-e-Quran aur Sihah-e-Sittah']
+        ],
+        [
+          ['Statistics', '[ALP] Complete ALP Formula Sheet & Proofs Memorization (Ch 1 to Ch 8)'],
+          ['Mathematics', '[ALP] Ch 1–7 High-Yield ALP Board Long Questions Practice'],
+          ['Computer Science', '[ALP] Ch 1–10 Important Board Long Questions Outlines & Diagrams'],
+          ['English', '[ALP] Book-III Retained Poems (Part 2: Sindhi Woman, Times, Ozymandias, The Feed, The Hollow Men, Leisure, A Tale of Two Cities)'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Selected Surahs Muntakhib Ayat ka Ba-Muhawara Tarjuma Test']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 1–4 Board Definitions, Properties & Short Questions Rapid Drill'],
+          ['Mathematics', '[ALP] Ch 8–14 High-Yield ALP Board Long Questions Practice'],
+          ['Computer Science', '[ALP] Data Communications & Information Networks Past Paper Questions'],
+          ['Urdu', '[ALP] Retained Hisa Ghazal (Allama Iqbal, Hasrat Mohani, Faiz Ahmad Faiz, Nasir Kazmi): Ash\'aar Tashreeh']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 5–8 Board Definitions, Properties & Short Questions Rapid Drill'],
+          ['Mathematics', '[ALP] All Retained Exercises Short Questions & Derivations Drill'],
+          ['Computer Science', '[ALP] Computer Architecture, Security & Internet Past Paper Questions'],
+          ['Islamiyat', '[ALP] Muntakhib Qurani Ayat aur Retained Ahadith-e-Nabawi (SAW) ka Tarjuma o Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] All 4 Surahs: Important Short Questions & Alfaz-Maani Drill']
+        ],
+        [
+          ['Statistics', '[ALP] BISE Lahore Class 11 Past Papers (ALP-Filtered Questions) Solve'],
+          ['Mathematics', '[ALP] BISE Lahore Class 11 Past Papers (ALP-Filtered Questions) Solve'],
+          ['Computer Science', '[ALP] BISE Lahore Class 11 Past Papers (ALP-Filtered Questions) Solve'],
+          ['English', '[ALP] Grammar: Smart Syllabus Letters, Applications & Moral Stories Practice']
+        ],
+        [
+          ['Statistics', '[ALP] Model Paper & SLO Analytical Questions Practice (Ch 1–8)'],
+          ['Mathematics', '[ALP] Model Paper & SLO Analytical Questions Practice (Ch 1–14)'],
+          ['Computer Science', '[ALP] Model Paper & Conceptual Short Questions Practice (Ch 1–10)'],
+          ['Urdu', '[ALP] Grammar: Mukalma Nigari, Roodad Nigari, Darkhwast/Raseed & Talkhees Nigari Practice'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] BISE Lahore Past Paper MCQs & Short Questions Practice']
+        ],
+        [
+          ['Statistics', '[ALP] Full Book Repeated MCQs Drill (200+ Board MCQs)'],
+          ['Mathematics', '[ALP] Full Retained Book Repeated MCQs Drill (250+ Board MCQs)'],
+          ['Computer Science', '[ALP] Full Retained Book Repeated MCQs Drill (200+ Board MCQs)'],
+          ['English', '[ALP] Grammar: Smart Syllabus Pairs of Words, Punctuation & Correct Use of Verb']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 1–4 High-Yield Board Long Questions Practice'],
+          ['Mathematics', '[ALP] Ch 1–7 Board Long Questions & Proofs Drill'],
+          ['Islamiyat', '[ALP] Full Book Repeated MCQs & Retained Short Questions Rapid Drill'],
+          ['Urdu', '[ALP] Full Retained Book MCQs (Hisa Nasr, Nazm, Ghazal & Ilm-ul-Bayan)'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Baqarah & Aal-e-Imran Final Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 5–8 High-Yield Board Long Questions Practice'],
+          ['Mathematics', '[ALP] Ch 8–14 Board Long Questions & Identities Drill'],
+          ['Computer Science', '[ALP] Ch 1–10 Important Board Long Questions Outlines'],
+          ['English', '[ALP] Retained Book-I Stories & Book-III Plays/Poems Synonyms + Short Questions Rapid Fire']
+        ],
+        [
+          ['Statistics', '[ALP] Pairing Scheme Long Question Pairs Lock (Ch 2+3, 4+5, 6+7, 8)'],
+          ['Mathematics', '[ALP] Pairing Scheme Long Question Pairs Lock (Ch 1–14)'],
+          ['Islamiyat', '[ALP] Top 8 Board Long Questions Headings & Qurani Ayat References'],
+          ['Urdu', '[ALP] Mukalma/Roodad & Talkhees Nigari Final Format Check'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Anfal & At-Tawbah Final Revision']
+        ],
+        [
+          ['Computer Science', '[ALP] Pairing Scheme Long Question Pairs Lock (Ch 1–10)'],
+          ['English', '[ALP] Retained Stories, Plays, Poems & Pairs of Words Quick Revision'],
+          ['Urdu', '[ALP] Retained Asbaaq Khulasay & Ghazliyat/Nazmein Central Ideas Recap'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Complete 4 Surahs MCQs, Alfaz-Maani & Tarjuma Rapid Fire']
+        ],
+        [
+          ['Statistics', '[ALP] All Formulas, Graphs & Derivations Final Review'],
+          ['Mathematics', '[ALP] Trigonometry, Matrices & Binomial Key Theorems Final Review'],
+          ['Computer Science', '[ALP] Topologies, OSI Model, Architecture & Security Final Review'],
+          ['Islamiyat', '[ALP] Muntakhib Ayat, Retained Ahadith & Short Questions Final Review'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] All 4 Surahs Long Questions & Tarjuma Final Review']
+        ],
+        [
+          ['Statistics', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (85 Marks — 3 Hours)'],
+          ['Tarjuma-tul-Quran', 'Full-Book Revision + BISE Lahore Timed Mock Exam (50 Marks — 2 Hours)'],
+          ['English', '[ALP] Retained Book-I Stories & Pairs of Words Quick Recap']
+        ],
+        [
+          ['Mathematics', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (100 Marks — 3 Hours)'],
+          ['Islamiyat', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (50 Marks — 2 Hours)'],
+          ['Statistics', 'Mock Paper Mistake Review & Formula Sheet Polish']
+        ],
+        [
+          ['Computer Science', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (75 Marks — 2.5 Hours)'],
+          ['English', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (100 Marks — 3 Hours)'],
+          ['Mathematics', 'Mock Paper Mistake Review & Trig Identities Recap']
+        ],
+        [
+          ['Urdu', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (100 Marks — 3 Hours)'],
+          ['Tarjuma-tul-Quran', 'All 4 Surahs MCQs, Tarjuma & Long Qs Final Glance'],
+          ['Computer Science', 'Networks, Architecture & Security Final Glance']
+        ],
+        [
+          ['English', 'First Paper Readiness: Presentation, Stanza Reference, Story & Letter Check'],
+          ['Urdu', 'Second Paper Readiness: Khushkhatti, Tashreeh, Mukalma & Talkhees Check'],
+          ['Statistics', 'All ALP Formulas & Dispersion/Probability Light Warmup'],
+          ['Mathematics', 'Trig Formulas, Matrices & Quadratic Roots Light Warmup'],
+          ['Islamiyat', 'Ayat/Ahadith References & 7-Subject Exam Kit Check']
+        ]
+      ];
+
+      const icsp11Plan = ics11Plan.map((dayTasks, dIdx) =>
+        dayTasks.map(item => {
+          if (item[0] === 'Statistics') {
+            const phyTopics = [
+              '[ALP] Ch 1 Measurements: Physical Quantities, SI Units, Significant Figures & Uncertainty',
+              '[ALP] Ch 2 Vectors & Equilibrium: Rectangular Components, Scalar/Vector Product & Torque',
+              '[ALP] Ch 3 Motion & Force: Velocity-Time Graph, Projectile Motion, Impulse & Collisions',
+              '[ALP] Ch 4 Work & Energy: Work by Variable Force, Escape Velocity & Work-Energy Principle',
+              '[ALP] Ch 5 Circular Motion: Centripetal Force, Moment of Inertia & Geostationary Satellites',
+              '[ALP] Ch 6 Fluid Dynamics: Stokes\' Law, Terminal Velocity, Continuity & Bernoulli\'s Equation',
+              '[ALP] Ch 7 Oscillations: SHM, Simple Pendulum, Mass-Spring System & Resonance',
+              '[ALP] Ch 8 Waves: Speed of Sound (Laplace), Stationary Waves & Doppler Effect',
+              '[ALP] Ch 9 Physical Optics: Huygens\' Principle, Young\'s Double Slit & Diffraction Grating',
+              '[ALP] Ch 10 & Ch 11: Optical Instruments (Microscope/Telescope) & Carnot Heat Engine'
+            ];
+            return ['Physics', dIdx >= 35 ? item[1].replace('Statistics', 'Physics') : phyTopics[dIdx % phyTopics.length]];
+          }
+          return item;
+        })
+      );
+
+      const med11Plan = ics11Plan.map((dayTasks, dIdx) =>
+        dayTasks.map(item => {
+          if (item[0] === 'Statistics') {
+            const bioTopics = [
+              '[ALP] Ch 1 & Ch 2: Biological Organization, Water Properties, Carbohydrates, Proteins & Lipids',
+              '[ALP] Ch 3 & Ch 4: Enzyme Mechanism/Inhibition, Plasma Membrane, Mitochondria & Chloroplast',
+              '[ALP] Ch 5 & Ch 6: Five-Kingdom System, Bacteriophage Cycles, HIV & Prokaryotic Nutrition',
+              '[ALP] Ch 7, 8 & 9: Protista, Fungi, Bryophytes, Tracheophytes & Evolution of Seed',
+              '[ALP] Ch 10 Kingdom Animalia: Invertebrate Phyla & Chordata Classes (ALP Retained)',
+              '[ALP] Ch 11 Bioenergetics: Z-Scheme, Calvin Cycle, Glycolysis & Krebs Cycle',
+              '[ALP] Ch 12 & Ch 13: Human Digestive System, Alveoli & Transport of O2/CO2',
+              '[ALP] Ch 14 Transport: Cohesion-Tension, Pressure Flow, Human Heart & Immunity'
+            ];
+            return ['Biology', dIdx >= 35 ? item[1].replace('Statistics', 'Biology') : bioTopics[dIdx % bioTopics.length]];
+          }
+          if (item[0] === 'Mathematics') {
+            const chemTopics = [
+              '[ALP] Ch 1 & Ch 2: Stoichiometry, Limiting Reactant, Yield & Chromatography',
+              '[ALP] Ch 3 & Ch 4: Gas Laws, KMT, van der Waals Eq., Hydrogen Bonding & Crystal Solids',
+              '[ALP] Ch 5 & Ch 6: Bohr\'s Model, Quantum Numbers, VSEPR, Hybridization & MOT',
+              '[ALP] Ch 7 & Ch 8: Enthalpy, Hess\'s Law, Born-Haber Cycle, Kc/Kp & Buffer pH',
+              '[ALP] Ch 9, 10 & 11: Raoult\'s Law, Colligative Properties, Redox Cells & Reaction Kinetics'
+            ];
+            return ['Chemistry', dIdx >= 35 ? item[1].replace('Mathematics', 'Chemistry').replace('100 Marks', '85 Marks') : chemTopics[dIdx % chemTopics.length]];
+          }
+          if (item[0] === 'Computer Science') {
+            const phyTopics = [
+              '[ALP] Ch 1 & Ch 2: SI Units, Uncertainty, Vector Products & Equilibrium Numericals',
+              '[ALP] Ch 3 & Ch 4: Projectile Motion, Momentum, Escape Velocity & Work-Energy',
+              '[ALP] Ch 5 & Ch 6: Moment of Inertia, Geostationary Orbits & Bernoulli\'s Equation',
+              '[ALP] Ch 7 & Ch 8: SHM Pendulum, Laplace Formula, Stationary Waves & Doppler Effect',
+              '[ALP] Ch 9, 10 & 11: Young\'s Double Slit, Compound Microscope & Carnot Cycle'
+            ];
+            return ['Physics', dIdx >= 35 ? item[1].replace('Computer Science', 'Physics').replace('75 Marks — 2.5 Hours', '85 Marks — 3 Hours') : phyTopics[dIdx % phyTopics.length]];
+          }
+          return item;
+        })
+      );
+
+      const eng11Plan = med11Plan.map(dayTasks =>
+        dayTasks.map(item => (item[0] === 'Biology' ? ['Mathematics', item[1].replace('Biology', 'Mathematics').replace('Ch 1 & Ch 2: Biological Organization, Water Properties, Carbohydrates, Proteins & Lipids', '[ALP] Ch 1–14 ALP Core: Complex Numbers, Matrices, Quadratics, Sequences & Trigonometry')] : item))
+      );
+
+      const ics12Plan = [
+        [
+          ['Statistics', '[ALP] Ch 10 Normal Distribution: Normal Curve Properties, Z-Score Formula & Area Table 9 (ALP Ex 10.1–10.2)'],
+          ['Mathematics', '[ALP] Ch 1 Functions & Limits: Domain/Range, Types, Even/Odd, Composition & Inverse Functions (ALP Ex 1.1–1.2)'],
+          ['Computer Science', '[ALP] Unit 1 Computer Networks: Network Types (LAN/MAN/WAN), Topologies, Protocols, OSI & TCP/IP Models'],
+          ['English', '[ALP] Unit 1 (Journey to Taif): Theme, Synonyms, Comprehension & Retained Short Questions'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah An-Nisa: Taaruf, Markazi Mazameen & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 10 Normal Distribution: Forward & Inverse Normal Numericals (Finding μ, σ) & Normal Approx. to Binomial'],
+          ['Mathematics', '[ALP] Ch 1 Functions & Limits: Standard Algebraic/Trig Limits, Sandwich Theorem & Continuity (ALP Ex 1.3–1.4)'],
+          ['Computer Science', '[ALP] Unit 2 Cybersecurity: Cyber Threats, Malware, Encryption, Firewalls, Authentication & Cyber Ethics'],
+          ['Urdu', '[ALP] Retained Sabaq 1 (Manaqib-e-Umar bin Abdul Aziz) & Sabaq 2 (Tashkeel-e-Pakistan): Khulasa & Tashreeh']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 11 Sampling Techniques & Sampling Distributions: Probability/Non-Probability Sampling & Sampling Error'],
+          ['Mathematics', '[ALP] Ch 2 Differentiation: Derivatives by Definition, Power, Product, Quotient & Chain Rules (ALP Ex 2.1–2.4)'],
+          ['Computer Science', '[ALP] Unit 3 Software Engineering: SDLC Phases, Agile/Waterfall Models, Requirements & Testing Basics'],
+          ['Pak Studies', '[ALP] Ch 1 Genesis of Islamic Republic of Pakistan: Two-Nation Theory, Ideology & Pakistan Movement'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Ma\'idah: Taaruf, Markazi Mazameen, Selected Ayats Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 11 Sampling Distributions: Sampling Distribution of Sample Mean (X̄) & Proportion (p̂) Numericals'],
+          ['Mathematics', '[ALP] Ch 2 Differentiation: Trig, Inverse Trig, Exponential/Logarithmic Derivatives & Higher Derivatives (ALP Ex 2.5–2.7)'],
+          ['Computer Science', '[ALP] Unit 4 Python Programming Basics: Syntax, Variables, Data Types, Input/Output & Operators'],
+          ['English', '[ALP] Unit 2 & Unit 3 (Retained PECTAA Prose Units): Theme, Synonyms, Grammar & Short Questions']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 12 Estimation: Point vs Interval Estimation, Unbiasedness & Confidence Interval for μ (Z & t)'],
+          ['Mathematics', '[ALP] Ch 2 Differentiation: Maclaurin/Taylor Series & Maxima/Minima Applications (ALP Ex 2.8–2.10)'],
+          ['Computer Science', '[ALP] Unit 4 Python Control Structures: Conditional Statements (if/elif/else) & Loops (for/while) Logic'],
+          ['Urdu', '[ALP] Retained Sabaq 3 (Nawab Mohsin-ul-Mulk) & Sabaq 4 (Mehnat Pasand Khiradmand): Khulasa & Siyaq-o-Sabaq'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-An\'am: Taaruf, Markazi Mazameen & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 12 Estimation: Confidence Interval for Difference of Two Means & Population Proportion (ALP Ex 12)'],
+          ['Mathematics', '[ALP] Ch 3 Integration: Indefinite Integrals, Basic Rules & Substitution Method (ALP Ex 3.1–3.3)'],
+          ['Computer Science', '[ALP] Unit 6 Python Functions & Data Structures: User-Defined Functions, Lists, Tuples, Sets & Dictionaries'],
+          ['Pak Studies', '[ALP] Ch 2 Early Problems of Islamic Republic of Pakistan: Refugees, Canal Water, Kashmir & Administrative Issues']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 13 Hypothesis Testing: Null/Alternative Hypothesis, Type-I/II Errors, Level of Significance & Z-test'],
+          ['Mathematics', '[ALP] Ch 3 Integration: Integration by Parts & Partial Fractions Method (ALP Ex 3.4–3.5)'],
+          ['Computer Science', '[ALP] Unit 7 Data Analytics & Visualization: Data Cleaning, Exploratory Analysis, Bar/Line Charts & Insights'],
+          ['English', '[ALP] Unit 4 & Unit 5 (Retained PECTAA Prose Units): Comprehension, Vocabulary & Retained Short Qs'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-A\'raf: Taaruf, Markazi Mazameen, Selected Ayats Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 13 Hypothesis Testing: One-Tailed & Two-Tailed t-test for Single Mean & Difference of Two Means'],
+          ['Mathematics', '[ALP] Ch 3 Integration: Definite Integrals, Properties, Area Under Curve & Differential Equations (ALP Ex 3.6–3.8)'],
+          ['Computer Science', '[ALP] Unit 8 Emerging Technologies & Entrepreneurship: AI/ML, IoT, Cloud Computing, Digital Startups & Business Canvas'],
+          ['Urdu', '[ALP] Retained Sabaq 5 (Akbari ki Himaqatein) & Sabaq 6 (Pahli Fatah): Khulasa & Exercise Short Questions']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 14 Simple Linear Regression & Correlation: Scatter Diagram & Least Squares Line (Y = a + bX)'],
+          ['Mathematics', '[ALP] Ch 4 Analytic Geometry: Distance/Ratio Formulas, Slope & Equations of Straight Line (ALP Ex 4.1–4.3)'],
+          ['Computer Science', '[ALP] Unit 1 Computer Networks Deep-Dive: Topologies, Devices (Hub, Switch, Router, Gateway) & ALP Questions'],
+          ['Pak Studies', '[ALP] Ch 3 Geography of Pakistan: Location, Physiography, Climate Regions & Environmental Hazards'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Ahzab: Taaruf, Markazi Mazameen & Selected Ayats Ba-Muhawara Tarjuma']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 14 Simple Linear Regression & Correlation: Regression Coefficients, Pearson\'s r & Properties (ALP Ex 14)'],
+          ['Mathematics', '[ALP] Ch 4 Analytic Geometry: Angle Between Two Lines, Point-to-Line Distance & Homogeneous Eq. (ALP Ex 4.4–4.5)'],
+          ['Computer Science', '[ALP] Unit 2 & Unit 3 Revision: Cybersecurity Mechanisms, SDLC Phases & Agile vs Waterfall'],
+          ['English', '[ALP] Unit 6 & Unit 7 (Retained PECTAA Prose Units): Key Themes & Retained Board Short Questions']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 15 Association of Attributes: 2x2 Contingency Table, Yule\'s Q & Chi-Square (χ²) Test of Independence'],
+          ['Mathematics', '[ALP] Ch 5 Linear Inequalities & Linear Programming: Graphing Inequalities, Feasible Region & Optimal Solution (ALP Ex 5.1–5.3)'],
+          ['Computer Science', '[ALP] Unit 4 Python Control Logic Revision: Nested Loops, Dry Runs & Pattern Tracing (Unit 5 Excluded)'],
+          ['Urdu', '[ALP] Retained Sabaq 7 (Dastak) & Sabaq 8 (Hawaai): Khulasa & Siyaq-o-Sabaq Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Muhammad: Taaruf, Markazi Mazameen, Selected Ayats Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 16 Analysis of Time Series: 4 Components (Secular, Seasonal, Cyclical, Irregular) & Moving Averages'],
+          ['Mathematics', '[ALP] Ch 6 Conic Section: Equation of Circle, Center, Radius, Tangent & Normal (ALP Ex 6.1–6.2)'],
+          ['Computer Science', '[ALP] Unit 6 Python Functions & Collections Revision: Lists, Tuples, Dictionaries & Built-in Methods'],
+          ['Pak Studies', '[ALP] Ch 4 Steps Towards an Islamic Republic of Pakistan: Objectives Resolution, 1956, 1962 & 1973 Constitutions']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 16 Analysis of Time Series: Least Squares Linear Trend Line & Deseasonalization Numericals (ALP Ex 16)'],
+          ['Mathematics', '[ALP] Ch 6 Conic Section: Parabola Standard Equations, Focus, Vertex & Directrix (ALP Ex 6.4)'],
+          ['Computer Science', '[ALP] Unit 7 & Unit 8 Revision: Data Visualization Charts, AI/IoT & Entrepreneurship Models'],
+          ['English', '[ALP] Unit 8 & Remaining Retained PECTAA Prose Units: Vocabulary & Short Questions'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Fath: Taaruf, Sulah Hudaybiyyah Context, Selected Ayats Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 17 Orientation of Computers: Hardware/Software, Input/Output Devices, Memory & Number Systems (ALP Retained)'],
+          ['Mathematics', '[ALP] Ch 6 Conic Section: Ellipse & Hyperbola Standard Equations, Foci & Eccentricity (ALP Ex 6.5–6.6)'],
+          ['Computer Science', '[ALP] Unit 1–4 ALP Textbook Exercise MCQs & Short Questions Drill'],
+          ['Urdu', '[ALP] Retained Sabaq 9 (Mawlana Zafar Ali Khan), Sabaq 10 (Qartaba ka Qazi) & Sabaq 11 (Aik Safarnama): Khulasa']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 10 & Ch 11 Combined Board Numericals & Short Questions Practice'],
+          ['Mathematics', '[ALP] Ch 7 Vectors: Dot Product, Cross Product & Scalar Triple Product Applications (ALP Ex 7.1–7.5)'],
+          ['Computer Science', '[ALP] Unit 6–8 ALP Textbook Exercise MCQs & Short Questions Drill'],
+          ['Pak Studies', '[ALP] Ch 5 Administrative Structure of Pakistan: Federal, Provincial & Local Government System'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Hujurat: Taaruf, Islamic Social Etiquettes, Selected Ayats Tarjuma & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 12 & Ch 13 Combined Estimation & Hypothesis Testing Numericals'],
+          ['Mathematics', '[ALP] Ch 1 & Ch 2 Full ALP Revision: Functions, Limits & Differentiation'],
+          ['Computer Science', '[ALP] Python Coding Practice: Even/Odd, Prime, Factorial, Fibonacci, List Search & Dictionary Tasks'],
+          ['English', '[ALP] Retained PECTAA Poems (Part 1): Paraphrase, Central Idea, Poetic Devices & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 14 & Ch 15 Regression, Correlation & Chi-Square Board Long Questions'],
+          ['Mathematics', '[ALP] Ch 3 Full ALP Revision: All Integration Techniques, Definite Integrals & Differential Eq.'],
+          ['Computer Science', '[ALP] Python Output Tracing, Flowchart/Pseudocode & Syntax Error Identification Drill'],
+          ['Urdu', '[ALP] Retained Hisa Nazm (Hamd, Naat, Khuda Sar-e-Sabz Rakhe, Islami Masawat, Suragh-e-Rahro): Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah An-Nisa & Al-Ma\'idah: Selected Ayats Ba-Muhawara Tarjuma & Short Qs Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 16 & Ch 17 Time Series Trend & Orientation of Computers Revision'],
+          ['Mathematics', '[ALP] Ch 4 & Ch 5 Full ALP Revision: Analytic Geometry & Linear Programming'],
+          ['Computer Science', '[ALP] Unit 1–3 Long Questions Practice: Network Topologies/OSI, Cybersecurity & SDLC Models'],
+          ['Pak Studies', '[ALP] Ch 6 Culture of Islamic Republic of Pakistan & Ch 7 Languages of Pakistan (ALP Retained)']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 10 Normal Distribution: Past Paper 2022–2025 Numericals'],
+          ['Mathematics', '[ALP] Ch 6 Full ALP Revision: Circle, Parabola, Ellipse & Hyperbola Board Questions'],
+          ['Computer Science', '[ALP] Unit 4 & Unit 6 Long Questions Practice: Python Loops, Functions & Data Structures'],
+          ['English', '[ALP] Retained PECTAA Poems (Part 2): Stanza Explanation, Central Ideas & Short Questions'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-An\'am & Al-A\'raf: Selected Ayats Ba-Muhawara Tarjuma & Short Qs Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 11 Sampling Distributions: Proofs & Mean/Proportion Distribution Numericals'],
+          ['Mathematics', '[ALP] Ch 7 Full ALP Revision: Vectors, Work Done, Moment & Volume of Parallelepiped'],
+          ['Computer Science', '[ALP] Unit 7 & Unit 8 Long Questions Practice: Data Analytics Charts, AI/IoT & Entrepreneurship'],
+          ['Urdu', '[ALP] Retained Hisa Nazm (Aadmi, Naujawan se Khitab, Taghayyur, Qitaat): Tashreeh & Markazi Khayal']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 12 Estimation: Z & t Confidence Intervals Board Long Questions'],
+          ['Mathematics', '[ALP] Complete ALP Formula Sheet Memorization (Ch 1 to Ch 7)'],
+          ['Computer Science', '[ALP] Python List, Tuple & Dictionary Manipulation Programs Practice'],
+          ['Pak Studies', '[ALP] Ch 8 National Integration and Prosperity & Ch 9 Economic Planning and Development'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Ahzab & Muhammad: Selected Ayats Ba-Muhawara Tarjuma & Short Qs Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 13 Hypothesis Testing: All Z & t Tests Revision'],
+          ['Mathematics', '[ALP] Ch 1 & Ch 2 High-Yield ALP Board Long Questions & Proofs Practice'],
+          ['Computer Science', '[ALP] Unit 1–4 Computer Networks, Cybersecurity & Python Definitions Rapid Drill'],
+          ['English', '[ALP] Novel (Goodbye, Mr. Chips — Retained Chapters Part 1): Character Sketches & Short Qs']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 14 Regression & Correlation: Y on X, X on Y & Pearson r Combined Problems'],
+          ['Mathematics', '[ALP] Ch 3 High-Yield ALP Board Long Questions & Definite Integrals Practice'],
+          ['Computer Science', '[ALP] Unit 6–8 Python Data Structures, Data Analytics & Emerging Tech Definitions Rapid Drill'],
+          ['Urdu', '[ALP] Retained Hisa Ghazal (Khawaja Mir Dard, Mirza Ghalib, Allama Iqbal): Ash\'aar Tashreeh'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Fath & Al-Hujurat: Selected Ayats Ba-Muhawara Tarjuma & Short Qs Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 15 Association, Ch 16 Time Series & Ch 17 Computers Past Paper Questions'],
+          ['Mathematics', '[ALP] Ch 4 & Ch 5 High-Yield ALP Board Long Questions Practice'],
+          ['Computer Science', '[ALP] Full Book ALP Repeated MCQs Drill (Networks, Security, Python & Analytics)'],
+          ['Pak Studies', '[ALP] Ch 10 Foreign Policy of Islamic Republic of Pakistan: Relations with Neighbors & Muslim World']
+        ],
+        [
+          ['Statistics', '[ALP] Complete ALP Formula Sheet Memorization (Ch 10 to Ch 17)'],
+          ['Mathematics', '[ALP] Ch 6 & Ch 7 High-Yield ALP Board Long Questions Practice'],
+          ['Computer Science', '[ALP] Python Code Tracing, Flowchart Conversion & Error Correction Final Practice'],
+          ['English', '[ALP] Novel (Goodbye, Mr. Chips — Retained Chapters Part 2): Important Board Short Questions'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] All 8 Retained Surahs: Complete Taaruf & Markazi Mazameen Rapid Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Table 9 (Normal), t-Table & Chi-Square Table Speed Lookup Drill'],
+          ['Mathematics', '[ALP] Ch 1–4 Retained Board Short Questions & Key Derivations Drill'],
+          ['Computer Science', '[ALP] Unit 1–8 High-Yield Board Long Questions Outlines & Diagrams'],
+          ['Urdu', '[ALP] Retained Hisa Ghazal (Nasir Kazmi, Tabish Dehlvi, Firaq Gorakhpuri): Ash\'aar Tashreeh']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 10–13 All Board Definitions & Short Questions Mastery'],
+          ['Mathematics', '[ALP] Ch 5–7 Retained Board Short Questions & Key Proofs Drill'],
+          ['Computer Science', '[ALP] SLO Analytical & Scenario-Based Questions Practice (All Retained Units)'],
+          ['Pak Studies', '[ALP] Ch 1–5 Combined ALP Short Questions & Important Constitutional Dates'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] All 8 Retained Surahs: Important Short Questions & Alfaz-Maani Drill']
+        ],
+        [
+          ['Statistics', '[ALP] BISE Lahore Past Papers (ALP-Filtered Questions) Solve'],
+          ['Mathematics', '[ALP] BISE Lahore Past Papers (ALP-Filtered Questions) Solve'],
+          ['Computer Science', '[ALP] BISE Lahore Model Paper & ALP-Filtered Questions Solve'],
+          ['English', '[ALP] Grammar: Smart Syllabus Idioms & Phrasal Verbs + Correction of Sentences']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 14–17 All Board Definitions & Short Questions Mastery'],
+          ['Mathematics', '[ALP] Model Paper & SLO Analytical Questions Practice (Ch 1–7)'],
+          ['Computer Science', '[ALP] Python Functions, Lists/Dictionaries & Control Structures Rapid Drill'],
+          ['Urdu', '[ALP] Grammar: Khutoot Nigari (Letters), Aap-Beeti & Mazmoon Nigari (Essays) Outlines'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] BISE Lahore Past Paper MCQs & Selected Ayats Tarjuma Test']
+        ],
+        [
+          ['Statistics', '[ALP] Full Retained Book Repeated MCQs Drill (200+ Board MCQs)'],
+          ['Mathematics', '[ALP] Full Retained Book Repeated MCQs Drill (250+ Board MCQs)'],
+          ['Computer Science', '[ALP] Full Retained Book Repeated MCQs Drill (200+ Board MCQs)'],
+          ['English', '[ALP] Essay Writing Practice: Top 6 Smart Syllabus Board Essays & Quotations']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 10–13 High-Yield Board Long Questions Practice'],
+          ['Mathematics', '[ALP] Ch 1–3 Board Long Questions & Proofs Final Drill'],
+          ['Pak Studies', '[ALP] Ch 6–10 Combined ALP Short Questions & Long Question Headings'],
+          ['Urdu', '[ALP] Full Retained Book MCQs (Hisa Nasr, Nazm, Ghazal & Mutabqat)'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah An-Nisa, Al-Ma\'idah, Al-An\'am & Al-A\'raf Final Revision']
+        ],
+        [
+          ['Statistics', '[ALP] Ch 14–17 High-Yield Board Long Questions Practice'],
+          ['Mathematics', '[ALP] Ch 4–7 Board Long Questions & Vectors/Conics Final Drill'],
+          ['Computer Science', '[ALP] Unit 1–8 Important Board Long Questions Outlines'],
+          ['English', '[ALP] Urdu-to-English Translation: 15 Most Repeated Board Passages']
+        ],
+        [
+          ['Statistics', '[ALP] Pairing Scheme Long Question Pairs Lock (Ch 10+11, 12+13, 14+15, 16+17)'],
+          ['Mathematics', '[ALP] Pairing Scheme Long Question Pairs Lock (Ch 1–7)'],
+          ['Pak Studies', '[ALP] Full Retained Book Repeated MCQs Drill (Ch 1 to Ch 10)'],
+          ['Urdu', '[ALP] Khutoot, Aap-Beeti & Top 5 Board Essays Ash\'aar/Quotations Polish'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Surah Al-Ahzab, Muhammad, Al-Fath & Al-Hujurat Final Revision']
+        ],
+        [
+          ['Computer Science', '[ALP] Pairing Scheme Long Question Pairs Lock (Networks, Security, Python & Analytics)'],
+          ['English', '[ALP] Journey to Taif, Prose Units, Poems & Mr. Chips Synonyms + Short Qs Rapid Fire'],
+          ['Urdu', '[ALP] Retained Asbaaq Khulasay & Ghazliyat/Nazmein Central Ideas Recap'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] Complete 8 Surahs MCQs, Alfaz-Maani & Tarjuma Rapid Fire']
+        ],
+        [
+          ['Statistics', '[ALP] All Formulas, Tables & Derivations Final Review'],
+          ['Mathematics', '[ALP] Derivatives, Integrals, Conics & Vectors Key Formulas Final Review'],
+          ['Computer Science', '[ALP] Computer Networks, Cybersecurity, Python & Data Analytics Final Review'],
+          ['Pak Studies', '[ALP] Top 8 Board Long Questions Headings & Dates Final Review'],
+          ['Tarjuma-tul-Quran', '[Full Syllabus] All 8 Surahs Long Questions & Tarjuma Final Review']
+        ],
+        [
+          ['Statistics', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (85 Marks — 3 Hours)'],
+          ['Tarjuma-tul-Quran', 'Full-Book Revision + BISE Lahore Timed Mock Exam (50 Marks — 2 Hours)'],
+          ['English', '[ALP] Journey to Taif, Prose Units & Idioms Quick Recap']
+        ],
+        [
+          ['Mathematics', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (100 Marks — 3 Hours)'],
+          ['Pak Studies', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (50 Marks — 2 Hours)'],
+          ['Statistics', 'Mock Paper Mistake Review & Formula Sheet Polish']
+        ],
+        [
+          ['Computer Science', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (75 Marks — 2.5 Hours)'],
+          ['English', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (100 Marks — 3 Hours)'],
+          ['Mathematics', 'Mock Paper Mistake Review & Key Identities Recap']
+        ],
+        [
+          ['Urdu', 'Full-Book ALP Revision + BISE Lahore Timed Mock Exam (100 Marks — 3 Hours)'],
+          ['Tarjuma-tul-Quran', 'All 8 Surahs MCQs, Tarjuma & Long Qs Final Review'],
+          ['Computer Science', 'Computer Networks, Python & Data Analytics Final Glance']
+        ],
+        [
+          ['English', 'First Paper Readiness: Presentation, Margins, Essay & Translation Check'],
+          ['Urdu', 'Second Paper Readiness: Khushkhatti, Tashreeh & Khulasa Check'],
+          ['Statistics', 'All ALP Formulas & Statistical Tables Light Warmup'],
+          ['Mathematics', 'Key Derivatives, Integrals & Conic Formulas Light Warmup'],
+          ['Pak Studies', 'Final Exam Kit & 7-Subject Readiness Check']
+        ]
+      ];
+
+      const icsp12Plan = ics12Plan.map((dayTasks, dIdx) =>
+        dayTasks.map(item => {
+          if (item[0] === 'Statistics') {
+            const phy12Topics = [
+              '[ALP] Ch 12 Electrostatics: Coulomb\'s Law, Electric Flux, Gauss\'s Law & Capacitor Capacitance',
+              '[ALP] Ch 13 Current Electricity: Kirchhoff\'s Rules, Wheatstone Bridge & Potentiometer',
+              '[ALP] Ch 14 Electromagnetism: Ampere\'s Law, e/m of Electron, CRO & Galvanometer Conversion',
+              '[ALP] Ch 15 Electromagnetic Induction: Faraday\'s Law, Lenz\'s Law, AC Generator & Transformer',
+              '[ALP] Ch 16 Alternating Current: Impedance, RLC Resonance, Power in AC & Three-Phase AC',
+              '[ALP] Ch 17 Physics of Solids: Stress-Strain Curve, Energy Band Theory & Hysteresis Loop',
+              '[ALP] Ch 18 Electronics: PN Junction Rectification, CE Transistor Amplifier & Logic Gates',
+              '[ALP] Ch 19 Dawn of Modern Physics: Photoelectric Effect, Compton Effect & de Broglie Wavelength',
+              '[ALP] Ch 20 Atomic Spectra: Bohr\'s Model, Inner-Shell X-Rays & Laser Principle',
+              '[ALP] Ch 21 Nuclear Physics: Mass Defect, Half-Life, GM Counter, Fission Reactor & Fusion'
+            ];
+            return ['Physics', dIdx >= 35 ? item[1].replace('Statistics', 'Physics') : phy12Topics[dIdx % phy12Topics.length]];
+          }
+          return item;
+        })
+      );
+
+      const med12Plan = ics12Plan.map((dayTasks, dIdx) =>
+        dayTasks.map(item => {
+          if (item[0] === 'Statistics') {
+            const bio12Topics = [
+              '[ALP] Ch 15 & Ch 16: Nephron Counter-Current, Thermoregulation, Skeleton & Sliding Filament Model',
+              '[ALP] Ch 17 & Ch 18: Nerve Impulse, Human Brain, Endocrine Hormones & Reproductive Cycles',
+              '[ALP] Ch 19 & Ch 20: Chick Embryology, DNA Replication (Meselson-Stahl), Transcription & Translation',
+              '[ALP] Ch 21 & Ch 22: Mitosis/Meiosis, Mendel\'s Laws, ABO Blood Groups & Sex-Linked Inheritance',
+              '[ALP] Ch 23 & Ch 24: Recombinant DNA, PCR, Gene Therapy, Darwinism & Hardy-Weinberg Theorem',
+              '[ALP] Ch 25, 26 & 27: Nitrogen Cycle, Ecological Succession, Major Ecosystems & Ozone/Greenhouse'
+            ];
+            return ['Biology', dIdx >= 35 ? item[1].replace('Statistics', 'Biology') : bio12Topics[dIdx % bio12Topics.length]];
+          }
+          if (item[0] === 'Mathematics') {
+            const chem12Topics = [
+              '[ALP] Ch 1 & Ch 2: Periodic Trends, Alkali/Alkaline Earth Metals, Down\'s & Nelson\'s Cells',
+              '[ALP] Ch 3 & Ch 4: Borax, Aluminium, Ostwald Nitric Acid & Contact Sulphuric Acid Processes',
+              '[ALP] Ch 5 & Ch 6: Halogens, Bleaching Powder, Transition Complexes IUPAC & Steel Manufacture',
+              '[ALP] Ch 7, 8 & 9: Hybridization, Isomerism, Alkanes/Alkenes/Alkynes & Benzene Substitution',
+              '[ALP] Ch 10, 11 & 12: SN1/SN2, Grignard Reagent, Lucas Test, Phenol & Aldol/Cannizzaro',
+              '[ALP] Ch 13, 14, 15 & 16: Carboxylic Acids, Polymers, Urea/Cement Industries & Green Chemistry'
+            ];
+            return ['Chemistry', dIdx >= 35 ? item[1].replace('Mathematics', 'Chemistry').replace('100 Marks', '85 Marks') : chem12Topics[dIdx % chem12Topics.length]];
+          }
+          if (item[0] === 'Computer Science') {
+            const phy12Topics = [
+              '[ALP] Ch 12 & Ch 13: Gauss\'s Law, Capacitors, Kirchhoff\'s Rules & Potentiometer Numericals',
+              '[ALP] Ch 14 & Ch 15: e/m of Electron, Galvanometer Conversion, Faraday\'s Law & Transformer',
+              '[ALP] Ch 16, 17 & 18: RLC Resonance, Energy Band Theory, Rectifiers & Logic Gates',
+              '[ALP] Ch 19, 20 & 21: Photoelectric Effect, Bohr\'s Spectra, Half-Life & Nuclear Fission/Fusion'
+            ];
+            return ['Physics', dIdx >= 35 ? item[1].replace('Computer Science', 'Physics').replace('75 Marks — 2.5 Hours', '85 Marks — 3 Hours') : phy12Topics[dIdx % phy12Topics.length]];
+          }
+          return item;
+        })
+      );
+
+      const eng12Plan = med12Plan.map((dayTasks, dIdx) =>
+        dayTasks.map(item => (item[0] === 'Biology' ? ics12Plan[dIdx].find(t => t[0] === 'Mathematics') || ['Mathematics', item[1]] : item))
+      );
+
+      const planMap = {
+        '11-ics': ics11Plan,
+        '11-icsp': icsp11Plan,
+        '11-med': med11Plan,
+        '11-eng': eng11Plan,
+        '12-ics': ics12Plan,
+        '12-icsp': icsp12Plan,
+        '12-med': med12Plan,
+        '12-eng': eng12Plan
+      };
+
+      const raw = planMap[trackKey] || ics12Plan;
+      const defaultSlots = [
+        'Morning (08:00 AM)',
+        'Late Morning (11:30 AM)',
+        'Afternoon (03:00 PM)',
+        'Evening (06:30 PM)',
+        'Night (09:30 PM)'
+      ];
+
+      const schedule = {};
+      for (let d = 1; d <= 40; d++) {
+        const dayTasks = raw[d - 1] || [];
+        schedule[d] = dayTasks.map((item, idx) => ({
+          id: `${trackKey}-d${d}-t${idx + 1}`,
+          slot: defaultSlots[idx % defaultSlots.length],
+          subject: item[0],
+          topic: item[1],
+          done: false
+        }));
+      }
+      return schedule;
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT, LOCALSTORAGE & BUILT-IN UTF-8 URL HASH SHARING
+    // =========================================================================
+    let appState = {
+      activeYear: '12',
+      activeStream: 'ics',
+      selectedDay: 1,
+      viewFilter: 'single',
+      subjectFilter: 'ALL',
+      theme: 'dark',
+      tracks: {}
+    };
+
+    function encodeStateBase64(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeStateBase64(str) {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function getActiveTrackKey() {
+      return `${appState.activeYear}-${appState.activeStream}`;
+    }
+
+    function ensureAllTracksInitialized() {
+      ALL_TRACK_KEYS.forEach(key => {
+        if (!appState.tracks[key] || typeof appState.tracks[key] !== 'object') {
+          appState.tracks[key] = generateDefaultSchedule(key);
+        }
+      });
+    }
+
+    function saveState(silent = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (!silent) showToast('Saved!', 'Progress stored locally in your browser.');
+      } catch (e) {
+        console.warn('Storage warning:', e);
+      }
+    }
+
+    function loadState() {
+      let loadedFromHash = false;
+      try {
+        if (window.location.hash && window.location.hash.startsWith('#data=')) {
+          const encoded = window.location.hash.slice(6);
+          const shared = decodeStateBase64(encoded);
+          if (shared && shared.tracks) {
+            appState = { ...appState, ...shared };
+            loadedFromHash = true;
+            document.getElementById('shared-banner').classList.remove('hidden');
+          }
+        }
+      } catch (e) {
+        console.warn('Could not parse shared hash:', e);
+      }
+
+      if (!loadedFromHash) {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+              appState = {
+                ...appState,
+                ...parsed,
+                tracks: { ...(parsed.tracks || {}) }
+              };
+            }
+          }
+        } catch (e) {
+          console.warn('Could not load localStorage state:', e);
+        }
+      }
+
+      ensureAllTracksInitialized();
+      applyTheme();
+    }
+
+    function applyTheme() {
+      if (appState.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState(true);
+      renderCharts();
+    }
+
+    function dismissSharedBanner() {
+      document.getElementById('shared-banner').classList.add('hidden');
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+      saveState(false);
+    }
+
+    // =========================================================================
+    // 4. ANALYTICS COMPUTATION
+    // =========================================================================
+    function computeTrackStats() {
+      const trackKey = getActiveTrackKey();
+      const meta = TRACK_META[trackKey];
+      const schedule = appState.tracks[trackKey];
+      const activeSubj = appState.subjectFilter;
+
+      let totalDoses = 0;
+      let completedDoses = 0;
+      let daysCleared = 0;
+      let activeDaysCount = 0;
+
+      const subjMap = {};
+      meta.subjects.forEach(s => {
+        subjMap[s.name] = { ...s, total: 0, done: 0, pct: 0 };
+      });
+
+      const dailyCompleted = [];
+      const dailyTargets = [];
+
+      for (let d = 1; d <= 40; d++) {
+        const tasks = schedule[d] || [];
+        let dayAllTotal = tasks.length;
+        let dayAllDone = 0;
+        let dayFilteredTotal = 0;
+        let dayFilteredDone = 0;
+
+        tasks.forEach(t => {
+          totalDoses++;
+          if (t.done) {
+            completedDoses++;
+            dayAllDone++;
+          }
+          if (subjMap[t.subject]) {
+            subjMap[t.subject].total++;
+            if (t.done) subjMap[t.subject].done++;
+          }
+          if (activeSubj === 'ALL' || t.subject === activeSubj) {
+            dayFilteredTotal++;
+            if (t.done) dayFilteredDone++;
+          }
+        });
+
+        if (dayAllTotal > 0 && dayAllDone === dayAllTotal) daysCleared++;
+        if (dayAllDone > 0) activeDaysCount++;
+
+        dailyCompleted.push(dayFilteredDone);
+        dailyTargets.push(dayFilteredTotal);
+      }
+
+      const subjectStats = Object.values(subjMap).map(s => ({
+        ...s,
+        pct: s.total > 0 ? Math.round((s.done / s.total) * 100) : 0
+      }));
+
+      const overallPct = totalDoses > 0 ? Math.round((completedDoses / totalDoses) * 100) : 0;
+      const remainingDoses = Math.max(0, totalDoses - completedDoses);
+      const targetPerDay = (totalDoses / 40).toFixed(1);
+      const pace = activeDaysCount > 0 ? (completedDoses / activeDaysCount).toFixed(1) : '0.0';
+
+      return {
+        totalDoses,
+        completedDoses,
+        remainingDoses,
+        overallPct,
+        daysCleared,
+        targetPerDay,
+        pace,
+        subjectStats,
+        dailyCompleted,
+        dailyTargets
+      };
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & DOSE CRUD ACTIONS
+    // =========================================================================
+    function switchYear(yr) {
+      appState.activeYear = yr;
+      appState.subjectFilter = 'ALL';
+      saveState(true);
+      renderAll();
+    }
+
+    function switchStream(st) {
+      appState.activeStream = st;
+      appState.subjectFilter = 'ALL';
+      saveState(true);
+      renderAll();
+    }
+
+    function selectDay(day) {
+      appState.selectedDay = day;
+      appState.viewFilter = 'single';
+      saveState(true);
+      renderFilterButtons();
+      renderDayPills();
+      renderTasks();
+    }
+
+    function navigateDay(delta) {
+      const next = Math.min(40, Math.max(1, appState.selectedDay + delta));
+      selectDay(next);
+      const pill = document.getElementById(`day-pill-${next}`);
+      if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function jumpToCurrentDay() {
+      const schedule = appState.tracks[getActiveTrackKey()];
+      let targetDay = 1;
+      for (let d = 1; d <= 40; d++) {
+        const tasks = schedule[d] || [];
+        if (tasks.length === 0 || tasks.some(t => !t.done)) {
+          targetDay = d;
+          break;
+        }
+      }
+      selectDay(targetDay);
+      const pill = document.getElementById(`day-pill-${targetDay}`);
+      if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      showToast(`Day ${targetDay}`, 'Jumped to your current study day.');
+    }
+
+    function setViewFilter(filter) {
+      appState.viewFilter = filter;
+      saveState(true);
+      renderFilterButtons();
+      renderDayPills();
+      renderTasks();
+    }
+
+    function setSubjectFilter(subj) {
+      appState.subjectFilter = subj;
+      saveState(true);
+      renderSubjectFilterPills();
+      renderTasks();
+      renderCharts();
+    }
+
+    function toggleDose(day, doseId) {
+      const tasks = appState.tracks[getActiveTrackKey()][day] || [];
+      const item = tasks.find(t => t.id === doseId);
+      if (item) {
+        item.done = !item.done;
+        saveState(false);
+        renderKPIs();
+        renderDayPills();
+        renderTasks();
+        renderCharts();
+      }
+    }
+
+    function deleteDose(day, doseId) {
+      const schedule = appState.tracks[getActiveTrackKey()];
+      schedule[day] = (schedule[day] || []).filter(t => t.id !== doseId);
+      saveState(true);
+      renderAll();
+      showToast('Deleted', `Study dose removed from Day ${day}.`);
+    }
+
+    // =========================================================================
+    // 6. MODALS
+    // =========================================================================
+    function openDoseModal(mode, day, doseId = '') {
+      const modal = document.getElementById('dose-modal');
+      const titleEl = document.getElementById('dose-modal-title');
+      const subjSelect = document.getElementById('form-subject');
+      const subjects = TRACK_META[getActiveTrackKey()].subjects;
+
+      subjSelect.innerHTML = subjects
+        .map(s => `<option value="${s.name}">${s.name}</option>`)
+        .join('');
+
+      document.getElementById('form-mode').value = mode;
+      document.getElementById('form-orig-day').value = day;
+      document.getElementById('form-dose-id').value = doseId;
+      document.getElementById('form-day').value = day;
+
+      if (mode === 'edit') {
+        titleEl.textContent = 'Edit Study Dose';
+        const tasks = appState.tracks[getActiveTrackKey()][day] || [];
+        const dose = tasks.find(t => t.id === doseId);
+        if (dose) {
+          document.getElementById('form-slot').value = dose.slot;
+          document.getElementById('form-subject').value = dose.subject;
+          document.getElementById('form-topic').value = dose.topic;
+        }
+      } else {
+        titleEl.textContent = 'Add Custom Study Dose';
+        document.getElementById('form-slot').value = 'Evening (06:30 PM)';
+        document.getElementById('form-topic').value = '';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function saveDoseForm(event) {
+      event.preventDefault();
+      const mode = document.getElementById('form-mode').value;
+      const origDay = parseInt(document.getElementById('form-orig-day').value, 10);
+      const doseId = document.getElementById('form-dose-id').value;
+      const newDay = Math.min(40, Math.max(1, parseInt(document.getElementById('form-day').value, 10)));
+      const slot = document.getElementById('form-slot').value;
+      const subject = document.getElementById('form-subject').value;
+      const topic = document.getElementById('form-topic').value.trim();
+      if (!topic) return;
+
+      const schedule = appState.tracks[getActiveTrackKey()];
+      if (mode === 'edit') {
+        const origTasks = schedule[origDay] || [];
+        const idx = origTasks.findIndex(t => t.id === doseId);
+        if (idx !== -1) {
+          const updated = { ...origTasks[idx], slot, subject, topic };
+          origTasks.splice(idx, 1);
+          schedule[newDay] = schedule[newDay] || [];
+          schedule[newDay].push(updated);
+        }
+      } else {
+        schedule[newDay] = schedule[newDay] || [];
+        schedule[newDay].push({
+          id: `${getActiveTrackKey()}-custom-${Date.now()}`,
+          slot,
+          subject,
+          topic,
+          done: false
+        });
+      }
+
+      appState.selectedDay = newDay;
+      saveState(false);
+      closeModal('dose-modal');
+      renderAll();
+    }
+
+    function openShareModal() {
+      const meta = TRACK_META[getActiveTrackKey()];
+      document.getElementById('share-track-name').textContent = meta.name;
+
+      const isLocalFile = window.location.protocol === 'file:';
+      const urlWrap = document.getElementById('share-url-wrap');
+      if (isLocalFile) {
+        urlWrap.style.display = 'none';
+      } else {
+        urlWrap.style.display = 'flex';
+        const encoded = encodeStateBase64(appState);
+        const shareUrl = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
+        document.getElementById('share-url-input').value = shareUrl;
+      }
+
+      document.getElementById('share-modal').classList.add('open');
+    }
+
+    function copyTextFallback(text, successTitle, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successTitle, successMsg);
+      } catch (e) {
+        showToast('Copy Failed', 'Please select and copy manually.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyShareUrl() {
+      const url = document.getElementById('share-url-input').value;
+      copyTextFallback(url, 'Link Copied!', 'Shareable snapshot URL copied to clipboard.');
+    }
+
+    function copyWhatsAppReport() {
+      const meta = TRACK_META[getActiveTrackKey()];
+      const stats = computeTrackStats();
+      const lines = [
+        `*BISE Lahore 40-Day Study Tracker (2026–2027 ALP)*`,
+        `Track: *${meta.name}*`,
+        `Overall Progress: *${stats.overallPct}%* (${stats.completedDoses}/${stats.totalDoses} tasks)`,
+        `Days Cleared: *${stats.daysCleared}/40* | Study Pace: *${stats.pace} tasks/day*`,
+        ``,
+        `*Subject-Wise Breakdown:*`,
+        ...stats.subjectStats.map(s => `• ${s.name}: ${s.done}/${s.total} (${s.pct}%)`)
+      ].join('\n');
+
+      copyTextFallback(lines, 'Report Copied!', 'WhatsApp progress report copied to clipboard.');
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bise_lahore_40day_backup_${getActiveTrackKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup Downloaded', 'JSON backup saved to your device.');
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-track-label').textContent = TRACK_META[getActiveTrackKey()].name;
+      document.getElementById('reset-modal').classList.add('open');
+    }
+
+    function confirmResetTrack() {
+      const key = getActiveTrackKey();
+      appState.tracks[key] = generateDefaultSchedule(key);
+      appState.selectedDay = 1;
+      appState.subjectFilter = 'ALL';
+      saveState(true);
+      closeModal('reset-modal');
+      renderAll();
+      showToast('Track Reset', `Restored 40-day ALP timetable for ${TRACK_META[key].shortName}.`);
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    }
+
+    // =========================================================================
+    // 7. DOM RENDERING FUNCTIONS
+    // =========================================================================
+    function renderHeaderControls() {
+      const meta = TRACK_META[getActiveTrackKey()];
+      document.getElementById('kpi-track-label').textContent = meta.shortName;
+      document.getElementById('active-track-pill').textContent = meta.name;
+
+      ['11', '12'].forEach(yr => {
+        const btn = document.getElementById(`btn-year-${yr}`);
+        btn.className = appState.activeYear === yr ? 'seg-btn active-year' : 'seg-btn';
+      });
+
+      ['ics', 'icsp', 'med', 'eng'].forEach(st => {
+        const btn = document.getElementById(`btn-stream-${st}`);
+        btn.className = appState.activeStream === st ? 'seg-btn active-stream' : 'seg-btn';
+      });
+    }
+
+    function renderKPIs() {
+      const stats = computeTrackStats();
+      document.getElementById('kpi-percent').textContent = `${stats.overallPct}%`;
+      document.getElementById('kpi-progress-bar').style.width = `${stats.overallPct}%`;
+      document.getElementById('kpi-completed').textContent = stats.completedDoses;
+      document.getElementById('kpi-total').textContent = `/ ${stats.totalDoses}`;
+      document.getElementById('kpi-remaining-text').textContent = `${stats.remainingDoses} tasks remaining`;
+      document.getElementById('kpi-speed').textContent = stats.pace;
+      document.getElementById('kpi-target-speed').textContent = `Target: ${stats.targetPerDay}/day`;
+      document.getElementById('kpi-days-cleared').textContent = stats.daysCleared;
+
+      const badge = document.getElementById('kpi-pace-badge');
+      if (stats.completedDoses === 0) {
+        badge.textContent = 'Ready';
+        badge.className = 'pill-badge pill-neutral';
+      } else if (parseFloat(stats.pace) >= parseFloat(stats.targetPerDay)) {
+        badge.textContent = 'On Track';
+        badge.className = 'pill-badge pill-emerald';
+      } else {
+        badge.textContent = 'Catch Up';
+        badge.className = 'pill-badge pill-amber';
+      }
+    }
+
+    function renderFilterButtons() {
+      ['single', 'all', 'pending', 'completed'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        btn.className = appState.viewFilter === f ? 'nav-pill-btn active' : 'nav-pill-btn';
+      });
+    }
+
+    function renderDayPills() {
+      const container = document.getElementById('day-pills-container');
+      const schedule = appState.tracks[getActiveTrackKey()];
+      let html = '';
+
+      for (let d = 1; d <= 40; d++) {
+        const tasks = schedule[d] || [];
+        const total = tasks.length;
+        const done = tasks.filter(t => t.done).length;
+        const isSelected = appState.selectedDay === d && appState.viewFilter === 'single';
+
+        let dotColor = '#64748b';
+        if (total > 0 && done === total) dotColor = '#10b981';
+        else if (done > 0) dotColor = '#f59e0b';
+        if (isSelected) dotColor = '#ffffff';
+
+        html += `
+          <button id="day-pill-${d}" onclick="selectDay(${d})" class="day-pill ${isSelected ? 'selected' : ''}">
+            <span>D${d}</span>
+            <span class="dot" style="width:6px;height:6px;background:${dotColor};"></span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderSubjectFilterPills() {
+      const container = document.getElementById('subject-filter-pills');
+      const subjects = TRACK_META[getActiveTrackKey()].subjects;
+      const allActive = appState.subjectFilter === 'ALL';
+
+      let html = `
+        <button onclick="setSubjectFilter('ALL')" class="subj-pill ${allActive ? 'active' : ''}">
+          All Subjects
+        </button>
+      `;
+
+      subjects.forEach(s => {
+        const active = appState.subjectFilter === s.name;
+        html += `
+          <button onclick="setSubjectFilter('${s.name}')" class="subj-pill ${active ? 'active' : ''}">
+            <span class="dot" style="background:${active ? '#ffffff' : s.color};"></span>
+            <span>${s.short}</span>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function getSubjectColor(subjName) {
+      const found = TRACK_META[getActiveTrackKey()].subjects.find(s => s.name === subjName);
+      return found ? found.color : '#6366f1';
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('tasks-container');
+      const schedule = appState.tracks[getActiveTrackKey()];
+      const daysToRender = appState.viewFilter === 'single'
+        ? [appState.selectedDay]
+        : Array.from({ length: 40 }, (_, i) => i + 1);
+
+      let html = '';
+
+      daysToRender.forEach(day => {
+        const rawTasks = schedule[day] || [];
+        const filtered = rawTasks.filter(t => {
+          const subjMatch = appState.subjectFilter === 'ALL' || t.subject === appState.subjectFilter;
+          if (!subjMatch) return false;
+          if (appState.viewFilter === 'pending') return !t.done;
+          if (appState.viewFilter === 'completed') return t.done;
+          return true;
+        });
+
+        if (appState.viewFilter !== 'single' && filtered.length === 0) return;
+
+        const dayDoneCount = rawTasks.filter(t => t.done).length;
+        const isRevisionPhase = day >= 36;
+
+        html += `
+          <div class="day-box">
+            <div class="day-box-head">
+              <div class="day-box-title">
+                <span class="day-tag">Day ${day} of 40</span>
+                <strong style="font-size:12px;">${isRevisionPhase ? 'Full-Book Revision & Timed Mock Exam' : 'Daily Smart Syllabus Doses'}</strong>
+                <span class="pill-badge pill-neutral">${dayDoneCount}/${rawTasks.length} Done</span>
+              </div>
+              <button onclick="openDoseModal('add', ${day})" class="btn-add-dose">+ Add Dose</button>
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div style="padding:20px;text-align:center;font-size:12px;color:var(--text-muted);">
+                No study doses match this filter for Day ${day}. Click <strong>+ Add Dose</strong> to create one.
+              </div>
+            ` : `
+              <div class="dose-list">
+                ${filtered.map(dose => {
+                  const col = getSubjectColor(dose.subject);
+                  return `
+                    <div class="dose-item ${dose.done ? 'done' : ''}">
+                      <label class="dose-label">
+                        <input type="checkbox" ${dose.done ? 'checked' : ''} onchange="toggleDose(${day}, '${dose.id}')" class="dose-check" />
+                        <div style="min-width:0;flex:1;">
+                          <div class="dose-meta">
+                            <span class="subj-tag" style="background:${col}22;color:${col};border-color:${col}44;">${dose.subject}</span>
+                            <span class="slot-tag">&#128337; ${dose.slot}</span>
+                          </div>
+                          <p class="dose-text">${dose.topic}</p>
+                        </div>
+                      </label>
+
+                      <div class="dose-actions">
+                        <button onclick="openDoseModal('edit', ${day}, '${dose.id}')" class="icon-btn" title="Edit Dose">&#9998;</button>
+                        <button onclick="deleteDose(${day}, '${dose.id}')" class="icon-btn del" title="Delete Dose">&#128465;</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || `<div style="padding:28px;text-align:center;font-size:12px;color:var(--text-muted);">No tasks match the current view filter.</div>`;
+    }
+
+    // =========================================================================
+    // 8. ZERO-DEPENDENCY SVG CHARTS (DONUT PIE + 40-DAY HISTOGRAM + SUBJECT BAR)
+    // =========================================================================
+    function showChartTip(evt, htmlText) {
+      const tip = document.getElementById('chart-tooltip');
+      tip.innerHTML = htmlText;
+      tip.style.display = 'block';
+      tip.style.left = `${Math.min(window.innerWidth - 180, evt.clientX + 12)}px`;
+      tip.style.top = `${Math.max(10, evt.clientY - 36)}px`;
+    }
+    function hideChartTip() {
+      document.getElementById('chart-tooltip').style.display = 'none';
+    }
+
+    function renderCharts() {
+      const stats = computeTrackStats();
+      const isDark = appState.theme === 'dark';
+      const trackBg = isDark ? '#1e293b' : '#e2e8f0';
+      const labelFill = isDark ? '#94a3b8' : '#475569';
+      const gridStroke = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+      const remPct = Math.max(0, 100 - stats.overallPct);
+
+      // 1. Donut Pie Chart (SVG)
+      document.getElementById('pie-center-pct').textContent = `${stats.overallPct}%`;
+      document.getElementById('pie-legend-summary').innerHTML = `
+        <div class="pie-stat-pill" style="background:var(--emerald-soft);color:var(--emerald);border:1px solid rgba(16,185,129,0.25);">
+          Covered: ${stats.completedDoses} (${stats.overallPct}%)
+        </div>
+        <div class="pie-stat-pill" style="background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-color);">
+          Left: ${stats.remainingDoses} (${remPct}%)
+        </div>
+      `;
+
+      const r = 60;
+      const circ = 2 * Math.PI * r;
+      const doneLen = (stats.overallPct / 100) * circ;
+      document.getElementById('overallPieSvg').innerHTML = `
+        <circle cx="78" cy="78" r="${r}" fill="none" stroke="${trackBg}" stroke-width="16"></circle>
+        <circle cx="78" cy="78" r="${r}" fill="none" stroke="#10b981" stroke-width="16"
+          stroke-dasharray="${doneLen} ${circ}" stroke-linecap="round"
+          transform="rotate(-90 78 78)" style="transition:stroke-dasharray 0.35s ease;"></circle>
+      `;
+
+      // 2. 40-Day Study Speed Histogram & Target Pace (SVG)
+      const activeSubj = appState.subjectFilter;
+      document.getElementById('histogram-title').textContent = activeSubj === 'ALL'
+        ? '40-Day Study Speed Histogram & Target Pace'
+        : `40-Day Study Speed Histogram (${activeSubj})`;
+      document.getElementById('histogram-subtitle').textContent = activeSubj === 'ALL'
+        ? 'Doses completed per day (Days 1–40) vs. scheduled daily target'
+        : `Daily ${activeSubj} doses completed (Days 1–40) vs. scheduled target`;
+
+      const histSvg = document.getElementById('speedHistogramSvg');
+      const W = 720, H = 175, padL = 28, padR = 10, padT = 14, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(activeSubj === 'ALL' ? 5 : 2, ...stats.dailyTargets, ...stats.dailyCompleted);
+
+      let histHtml = '';
+      for (let g = 0; g <= maxVal; g++) {
+        const y = padT + plotH - (g / maxVal) * plotH;
+        histHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridStroke}" stroke-width="1" />`;
+        histHtml += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="${labelFill}" font-size="9" font-weight="700">${g}</text>`;
+      }
+
+      const stepW = plotW / 40;
+      const barW = Math.max(7, stepW * 0.68);
+      let linePts = [];
+
+      for (let i = 0; i < 40; i++) {
+        const done = stats.dailyCompleted[i];
+        const target = stats.dailyTargets[i];
+        const cx = padL + i * stepW + stepW / 2;
+        const barH = (done / maxVal) * plotH;
+        const barY = padT + plotH - barH;
+        const targetY = padT + plotH - (target / maxVal) * plotH;
+        const fillCol = done >= target && done > 0 ? '#10b981' : '#6366f1';
+
+        linePts.push(`${cx},${targetY}`);
+
+        histHtml += `
+          <rect x="${cx - barW / 2}" y="${barY}" width="${barW}" height="${Math.max(2, barH)}" rx="3" fill="${fillCol}" opacity="${done > 0 ? '0.95' : '0.22'}"
+            onmousemove="showChartTip(event, 'Day ${i + 1}: <b>${done}/${target}</b> doses')"
+            onmouseleave="hideChartTip()" style="cursor:pointer;" />
+        `;
+
+        if ((i + 1) === 1 || (i + 1) % 5 === 0) {
+          histHtml += `<text x="${cx}" y="${H - 8}" text-anchor="middle" fill="${labelFill}" font-size="9" font-weight="700">D${i + 1}</text>`;
+        }
+      }
+
+      histHtml += `<polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" points="${linePts.join(' ')}" pointer-events="none" />`;
+      histSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      histSvg.innerHTML = histHtml;
+
+      // 3. Subject-Wise Syllabus Progress (%) Bar Chart (SVG)
+      const clearBtn = document.getElementById('clear-subj-chart-btn');
+      clearBtn.style.display = activeSubj === 'ALL' ? 'none' : 'inline-flex';
+
+      const barSvg = document.getElementById('subjectBarSvg');
+      const BW = 840, BH = 185, bPadL = 34, bPadR = 16, bPadT = 18, bPadB = 28;
+      const bPlotW = BW - bPadL - bPadR;
+      const bPlotH = BH - bPadT - bPadB;
+      let barHtml = '';
+
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const y = bPadT + bPlotH - (pct / 100) * bPlotH;
+        barHtml += `<line x1="${bPadL}" y1="${y}" x2="${BW - bPadR}" y2="${y}" stroke="${gridStroke}" stroke-width="1" />`;
+        barHtml += `<text x="${bPadL - 6}" y="${y + 3}" text-anchor="end" fill="${labelFill}" font-size="10" font-weight="700">${pct}%</text>`;
+      });
+
+      const nSubj = stats.subjectStats.length;
+      const slotW = bPlotW / nSubj;
+      const sBarW = Math.min(46, slotW * 0.45);
+
+      stats.subjectStats.forEach((s, idx) => {
+        const cx = bPadL + idx * slotW + slotW / 2;
+        const h = (s.pct / 100) * bPlotH;
+        const y = bPadT + bPlotH - h;
+        const isDim = activeSubj !== 'ALL' && activeSubj !== s.name;
+        const toggleTarget = activeSubj === s.name ? 'ALL' : s.name;
+
+        barHtml += `
+          <g onclick="setSubjectFilter('${toggleTarget}')" style="cursor:pointer;"
+             onmousemove="showChartTip(event, '${s.name}: <b>${s.done}/${s.total}</b> (${s.pct}%)')"
+             onmouseleave="hideChartTip()">
+            <rect x="${cx - sBarW / 2}" y="${bPadT}" width="${sBarW}" height="${bPlotH}" rx="7" fill="${trackBg}" opacity="0.45" />
+            <rect x="${cx - sBarW / 2}" y="${y}" width="${sBarW}" height="${Math.max(4, h)}" rx="7" fill="${s.color}" opacity="${isDim ? '0.3' : '1'}" />
+            <text x="${cx}" y="${Math.max(bPadT + 10, y - 5)}" text-anchor="middle" fill="${labelFill}" font-size="10" font-weight="800">${s.pct}%</text>
+            <text x="${cx}" y="${BH - 8}" text-anchor="middle" fill="${labelFill}" font-size="11" font-weight="800">${s.short}</text>
+          </g>
+        `;
+      });
+
+      barSvg.setAttribute('viewBox', `0 0 ${BW} ${BH}`);
+      barSvg.innerHTML = barHtml;
+
+      document.getElementById('subject-mini-badges').innerHTML = stats.subjectStats.map(s => {
+        const isSelected = activeSubj === s.name;
+        return `
+          <button onclick="setSubjectFilter('${isSelected ? 'ALL' : s.name}')" class="subj-pill ${isSelected ? 'active' : ''}">
+            <span class="dot" style="background:${isSelected ? '#ffffff' : s.color};"></span>
+            <span>${s.name}: ${s.done}/${s.total} (${s.pct}%)</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. TOAST & INITIALIZATION
+    // =========================================================================
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function renderAll() {
+      renderHeaderControls();
+      renderKPIs();
+      renderFilterButtons();
+      renderDayPills();
+      renderSubjectFilterPills();
+      renderTasks();
+      renderCharts();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
